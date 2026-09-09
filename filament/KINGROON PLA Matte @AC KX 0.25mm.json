@@ -2,6 +2,12 @@
     "compatible_printers": [
         "Anycubic Kobra X 0.25 nozzle"
     ],
+    "cool_plate_temp": [
+        "35"
+    ],
+    "cool_plate_temp_initial_layer": [
+        "35"
+    ],
     "filament_flow_ratio": [
         "0.98"
     ],

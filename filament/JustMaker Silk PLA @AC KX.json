@@ -1,9 +1,9 @@
 {
     "cool_plate_temp": [
-        "45"
+        "35"
     ],
     "cool_plate_temp_initial_layer": [
-        "45"
+        "35"
     ],
     "fan_cooling_layer_time_HS": [
         "100"
@@ -55,6 +55,12 @@
     ],
     "hot_plate_temp_initial_layer": [
         "65"
+    ],
+    "nozzle_temperature": [
+        "210"
+    ],
+    "nozzle_temperature_HS": [
+        "215"
     ],
     "nozzle_temperature_initial_layer": [
         "210"

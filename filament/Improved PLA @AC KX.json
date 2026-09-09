@@ -7,6 +7,12 @@
         "Anycubic Kobra X 0.6 nozzle",
         "Anycubic Kobra X 0.8 nozzle"
     ],
+    "cool_plate_temp": [
+        "35"
+    ],
+    "cool_plate_temp_initial_layer": [
+        "35"
+    ],
     "filament_deretraction_speed": [
         "30"
     ],

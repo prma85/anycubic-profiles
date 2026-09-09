@@ -6,7 +6,7 @@
         "Anycubic Kobra X 0.25 nozzle"
     ],
     "cool_plate_temp_initial_layer": [
-        "45"
+        "35"
     ],
     "fan_cooling_layer_time_HS": [
         "100"
@@ -110,7 +110,7 @@
         "65"
     ],
     "cool_plate_temp": [
-        "45"
+        "35"
     ],
     "filament_wipe": [
         "0"

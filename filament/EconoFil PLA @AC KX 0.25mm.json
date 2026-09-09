@@ -5,7 +5,7 @@
         "Anycubic Kobra X 0.25 nozzle - Hardened Steel"
     ],
     "cool_plate_temp_initial_layer": [
-        "45"
+        "35"
     ],
     "fan_cooling_layer_time_HS": [
         "100"
@@ -97,6 +97,6 @@
         "70"
     ],
     "cool_plate_temp": [
-        "45"
+        "35"
     ]
 }
