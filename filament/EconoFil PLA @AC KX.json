@@ -7,6 +7,9 @@
     "fan_cooling_layer_time_HS": [
         "100"
     ],
+    "fan_max_speed_HS": [
+        "90"
+    ],
     "filament_cost": [
         "15"
     ],
@@ -19,17 +22,14 @@
     "filament_max_volumetric_speed": [
         "12"
     ],
-    "filament_retract_lift_below": [
-        "249"
-    ],
     "filament_retract_restart_extra": [
         "0"
     ],
     "filament_retract_when_changing_layer": [
-        "0"
+        "1"
     ],
     "filament_retraction_length": [
-        "1.2"
+        "1"
     ],
     "filament_retraction_minimum_travel": [
         "1"
@@ -38,19 +38,17 @@
         "45"
     ],
     "filament_settings_id": [
-        "EconoFil PLA @AC KX"
+        "Econofil PLA @AC KX"
     ],
+    "filament_timestamp": "2026-09-09 11:45:48",
     "filament_vendor": [
-        "FilamentsCA"
+        "Econofil"
     ],
     "filament_wipe": [
-        "0"
+        "1"
     ],
     "filament_wipe_distance": [
         "1"
-    ],
-    "filament_z_hop": [
-        "0.4"
     ],
     "filament_z_hop_types": [
         "Slope Lift"
@@ -64,7 +62,7 @@
     ],
     "inherits": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",
     "is_custom_defined": "0",
-    "name": "EconoFil PLA @AC KX",
+    "name": "Econofil PLA @AC KX",
     "nozzle_temperature": [
         "210"
     ],
@@ -72,13 +70,13 @@
         "210"
     ],
     "nozzle_temperature_HS": [
-        "205"
+        "210"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
         "215"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "210"
+        "215"
     ],
     "pressure_advance": [
         "0.025"

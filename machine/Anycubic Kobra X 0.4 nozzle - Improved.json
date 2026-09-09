@@ -29,6 +29,7 @@
         "0.32"
     ],
     "name": "Anycubic Kobra X 0.4 nozzle - Improved",
+    "printer_flush_multiplier": "1",
     "printer_settings_id": "Anycubic Kobra X 0.4 nozzle - Improved",
     "retract_length_toolchange": [
         "1"
