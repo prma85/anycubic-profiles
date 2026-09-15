@@ -4,12 +4,6 @@
         "Anycubic Kobra X 0.6 nozzle",
         "Anycubic Kobra X 0.8 nozzle"
     ],
-    "cool_plate_temp": [
-        "35"
-    ],
-    "cool_plate_temp_initial_layer": [
-        "35"
-    ],
     "fan_cooling_layer_time_HS": [
         "100"
     ],
@@ -46,7 +40,7 @@
     "filament_settings_id": [
         "EconoFil PLA @AC KX"
     ],
-    "filament_timestamp": "2026-09-09 11:45:48",
+    "filament_timestamp": "2026-09-14 10:57:17",
     "filament_vendor": [
         "EconoFil"
     ],
@@ -76,12 +70,9 @@
         "210"
     ],
     "nozzle_temperature_HS": [
-        "210"
-    ],
-    "nozzle_temperature_initial_layer_BRASS": [
         "215"
     ],
-    "nozzle_temperature_initial_layer_HS": [
+    "nozzle_temperature_initial_layer_BRASS": [
         "215"
     ],
     "pressure_advance": [

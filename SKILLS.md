@@ -571,3 +571,89 @@ Before committing any change:
 - [ ] Layer height ≤ 0.75 × nozzle diameter
 - [ ] For 0.6mm process: `support_bottom_z_distance` ≥ layer height
 - [ ] For matte PLA: `close_fan_the_first_x_layers=4`, `full_fan_speed_layer=8`, `filament_z_hop=0.6`
+
+---
+
+## 13. Orca-Flashforge (FlashForge Creator 5 Pro) Profile Compatibility
+
+Porting target: **FlashForge Creator 5 Pro**, enclosed chamber, **0.4mm nozzle only** — no 0.6/0.8/0.25mm variants needed for this printer. Treat **Kobra S1 as the source printer** for all porting (both are enclosed; KX is open-frame and not a good analog here).
+
+### The App and Its Two Install Paths (important gotcha)
+
+The app is branded **"Flash Studio Desktop"** (`C:\Program Files\Flashforge\Flash Studio Desktop\flash studio.exe`), but internally it is still named **Orca-Flashforge** — its DLL, branding assets, and user-config folder all keep the old name. There is only **one** executable; do not assume "Orca-Flashforge" and "Flash Studio Desktop" are two different apps.
+
+- **User profiles (git-untracked, live data):** `C:\Users\pandrade\AppData\Roaming\Orca-Flashforge\user\8b8a86fa6eef5f03df17f97c51b6839f\`
+- **Live vendor/system bundle (what the running app actually loads):** `C:\Program Files\Flashforge\Flash Studio Desktop\resources\profiles\Flashforge\`
+- **Stale vendor cache (do NOT use as source of truth):** `C:\Users\pandrade\AppData\Roaming\Orca-Flashforge\system\Flashforge\` — this is leftover data from a previous app version (seen: v2.3.0.3 vs the live v2.4.x bundle) and does not necessarily match what's actually installed. Always verify against the Program Files path when in doubt.
+- **Debug logs:** `C:\Users\pandrade\AppData\Roaming\Orca-Flashforge\log\debug_*.log` — same troubleshooting-first rule as Anycubic (see §11): check here before guessing why a profile won't load.
+
+**Known vendor bug (informational, do not try to fix):** the shipped `0.12mm Standard @FF C5.json` and `0.20mm Standard @FF C5.json` both set `"inherits": "0.20mm Standard @Flashforge AD5M Pro 0.4 Nozzle"`, whose own `compatible_printers` is locked to `["Flashforge Adventurer 5M Pro 0.4 Nozzle"]` — a different printer entirely. This throws a harmless `can not find parent` error in the debug log for anything that inherits from these Standard profiles, but does **not** block loading or visibility (confirmed empirically — the profiles work fine in the UI despite the error). Don't chase this error further; it's cosmetic noise from a Flashforge-side data bug, not ours.
+
+### Filament Profiles — MUST be full flat clones, not thin overlays
+
+This is the opposite convention from every other printer family in this repo. Unlike Anycubic/BambuStudio user filaments, FF C5 custom filaments only persist if they are:
+
+1. **Located in `filament/base/`** (not flat under `filament/` — that's the wrong folder and gets silently pruned by the app).
+2. **Fully flat**: `"inherits": ""`, every key from the resolved parent chain spelled out explicitly. A thin delta overlay (`inherits: "Flashforge PLA Basic @FF C5"` + a few override keys) gets pruned on the next app launch even though it's valid JSON — this app's filament UI clones-and-flattens, it doesn't overlay.
+3. **Named** `<Brand> <Material> @Flashforge Creator 5 Pro 0.4 nozzle` (full printer+nozzle name — NOT the `@FF C5` shorthand, which is process-only convention here).
+4. **`compatible_printers`**: `["Flashforge Creator 5 Pro 0.4 nozzle"]`, plus `"compatible_printers_condition": "not ((printer_model == \"Flashforge Creator 5\" or printer_model == \"Flashforge Creator 5 Pro\") and printer_variant == \"0.25\")"` (copy verbatim — printer-family boilerplate, not material-specific).
+5. **`.info` file** — `sync_info = ` (empty), `user_id = ` (empty — do NOT put the folder UUID here, that's the mistake that caused the first pruning), `setting_id = <fresh UUID v4>`, `base_id = ` (empty, since `inherits` is empty), `updated_time = <epoch ms>`.
+
+Ground-truth reference (a real, UI-created profile, verified to persist across app restarts twice): `filament/base/Atomic PLA Basic @Flashforge Creator 5 Pro 0.4 nozzle.json`. Never edit this file — clone its key set as the template for new filaments.
+
+**Subtype matters.** FF C5 ships multiple PLA/PETG subtype system parents (`Flashforge PLA Basic/Matte/Silk/Galaxy/Pro/Luminous @FF C5`, `Flashforge HS PLA @FF C5`, `Flashforge PETG Basic/Pro/Transparent @FF C5`) — match each brand to the correct subtype when resolving its flat baseline, not always "Basic". In practice most PLA subtypes turned out numerically identical to Basic (same nozzle temp, PA, MVS) — **Silk is the one genuine outlier**: `nozzle_temperature` 230 vs Basic's 210, `filament_max_volumetric_speed` 12 vs 18, `filament_type: "SILK"`, `pressure_advance` 0.0375 vs 0.035. PETG subtypes (Basic/Pro/Transparent) were found byte-identical at the system level as of this app version — subtype choice doesn't matter for PETG here.
+
+### KS1 → FF C5 Filament Delta (established from system baseline comparison)
+
+Derived from `Anycubic PLA/PLA+/PETG @Anycubic Kobra S1 0.4 nozzle` (system) vs `Flashforge PLA Basic/Pro/Matte @FF C5` and `Flashforge PETG Basic/Pro/Transparent @FF C5` (system). Apply on top of each KS1 brand's own resolved, already-calibrated absolute value — never copy the raw KS1 number unchanged.
+
+| Key | PLA delta | PETG delta |
+|---|---|---|
+| `nozzle_temperature` (+ initial_layer) | **+5°C** | **+5°C** (low confidence — only one explicit PETG data point found) |
+| `cool_plate_temp` (+ initial_layer) | **+5°C** | not ported — FF C5's PETG system parents disable cool plate (`0`/`0`); leave at template default |
+| `hot_plate_temp` / `textured_plate_temp` (+ initial_layer) | **+10°C** | **+10°C** |
+| `filament_max_volumetric_speed` | **+2 mm³/s** | **+5 mm³/s** for regular PETG; **unchanged** for Translucent/clarity-mode brands (their low MVS is a deliberate optical constraint, not a printer throughput limit) |
+| `pressure_advance`, `filament_flow_ratio`, retraction/z-hop/wipe/deretraction, fan/exhaust/air-filtration keys | **never ported** — extruder/hardware-mechanism-specific (Creator 5's extruder differs from KS1's); inherit the FF C5 template's own values | same |
+| `filament_density`, `filament_cost`, `temperature_vitrification`, `filament_shrink*` | ported unchanged (material-intrinsic, not printer-dependent) | same |
+
+**Known follow-up not yet applied:** the 6 Silk-mapped brands (Bambu PLA Silk, Geetech PLA Silk, Generic Silk PLA, IBoss Silk Dual PLA, IBoss Silk PLA, JustMaker Silk PLA) were ported using the generic PLA delta against their KS1 Silk-calibrated values, landing at MVS≈18 — about 50% over FF's own Silk-specific ceiling of 12. Not dangerous, but worth capping down to ~12-14 if revisited.
+
+**Known gap:** the "Improved" KS1 brand family (Improved PLA, PLA+, PLA Translucent, PETG, PETG HS, PETG Translucent — 6 files) was never included in the FF C5 port batch. Port these the same way if/when needed.
+
+### Process Profiles — thin overlays work, but new-file registration is different
+
+Unlike filament, process profiles **should stay thin overlays** (`inherits` pointing at a system Standard parent, only delta keys) — this lets future FF C5 vendor default updates carry through automatically. Do **not** flatten process profiles; that was tried and explicitly rejected (loses the inheritance benefit, and turned out to be solving a non-problem — the app's own pre-existing process profiles worked fine as thin overlays despite the vendor bug above).
+
+**Parent mapping by layer height** (FF C5 only ships `Standard` process parents at 0.08/0.10/0.12/0.20/0.24mm for the 0.4mm nozzle):
+
+| Child layer height | `inherits` parent | Notes |
+|---|---|---|
+| 0.08mm | `0.08mm Standard @FF C5` | exact match |
+| 0.10mm | `0.10mm Standard @FF C5` | exact match |
+| 0.12mm | `0.10mm Standard @FF C5` | **one tier down** — no 0.12mm-tier parent; override `layer_height: "0.12"` and recompute support Z-distances |
+| 0.16mm | `0.12mm Standard @FF C5` | **one tier down**; override `layer_height: "0.16"` and recompute support Z-distances |
+| 0.20mm | `0.20mm Standard @FF C5` | exact match |
+| 0.24mm | `0.24mm Standard @FF C5` | exact match |
+| 0.28mm+ | `0.24mm Standard @FF C5` | nearest-below; override `layer_height` and recompute support Z-distances |
+
+Whenever the child's layer height differs from the parent's own default (every "one tier down" case above), explicitly override `layer_height` **and** recompute `support_bottom_z_distance`/`support_top_z_distance` using the same formula as §12's Anycubic rule: bottom ≈ layer height (cap 0.20mm), top ≈ layer height + 0.02 (HQ-tier) or + 0.05 capped ~0.30mm (Optimal/Draft/SD-tier). Don't leave these at the thinner parent's defaults — they'll be undersized for the thicker child layer.
+
+**`compatible_printers` is NOT required on process profiles** — confirmed empirically: the user's own original 4 custom process profiles have no `compatible_printers` key and load/display correctly. (This differs from filament, which does need it explicitly.)
+
+**Speed/acceleration envelope** (established from the user's own working profiles — never exceed when porting from Anycubic, whose calibration targets different hardware): `outer_wall_acceleration` ≤4000, `inner_wall_acceleration` ≤8000, `travel_acceleration` ≤6000, `travel_speed` ≤350, `outer_wall_speed` ≤~150, `inner_wall_speed` ≤~250. Cap as a ceiling only — preserve each source profile's *relative* speed positioning (HQ slower than Optimal, Optimal faster than Draft) rather than clamping everything to the same number. Don't force intentionally slow specialty profiles (optical-clarity Translucent, Miniatures) up to the ceiling.
+
+### Critical: how new process profiles actually get registered
+
+Raw-dropping a new process `.json`+`.info` pair directly into `process/` while the app is closed **does not work** — confirmed 3 times independently (a lost `0.16mm Optimal Silk PLA` profile, twice; a batch of 42 ported profiles, once). The app prunes/ignores brand-new files on its next launch regardless of how well-formed they are; only files it already knows about (edited in place) or created through its own UI persist automatically.
+
+**What works:**
+- Editing an **existing, already-registered** process file in place — persists correctly, no special handling needed.
+- **File → Import Configs** in the app, importing **individual `.json` files one at a time** — confirmed working.
+- **File → Import Configs** with a bundled `.zip` of multiple profiles — confirmed **NOT working**, even though the zip's internal structure (flat, `.json` files at the zip root, no `.info`, no manifest) exactly matches the app's own **File → Export Configs** output. Bulk import appears unsupported or broken in this app version; don't rely on it.
+
+**Practical workflow for porting a batch of new process profiles:** generate the correctly-structured `.json` files into a staging folder (never write directly into the live `user/.../process/` folder), then have the user import them one at a time via the app's UI. Tedious for a large batch, but the only proven-reliable path as of this app version.
+
+### Filesystem quirks worth knowing
+
+- `filament/`, `process/`, and `machine/` under the app's user folder each get an automatic timestamped backup at `Orca-Flashforge\user_back_up\<folder-id>\` before the app prunes/rebuilds them — check there if a profile appears to have vanished; nothing is permanently lost on a prune.
+- `.info` timestamps get touched by the app's own housekeeping independent of any edits — don't use `.info` mtime as a signal for "this file was recently changed by me."
