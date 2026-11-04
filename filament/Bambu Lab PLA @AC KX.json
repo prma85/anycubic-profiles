@@ -17,10 +17,10 @@
         "0"
     ],
     "filament_flow_ratio": [
-        "1"
+        "0.98"
     ],
     "filament_max_volumetric_speed": [
-        "16"
+        "22"
     ],
     "filament_retract_lift_below": [
         "249"

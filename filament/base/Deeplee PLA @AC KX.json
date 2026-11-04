@@ -224,7 +224,7 @@
     "filament_start_gcode": [
         "; filament start gcode"
     ],
-    "filament_timestamp": "2026-10-31 16:43:31",
+    "filament_timestamp": "2026-11-04 15:01:21",
     "filament_toolchange_delay": [
         "0"
     ],
@@ -281,7 +281,7 @@
         "205"
     ],
     "nozzle_temperature_HS": [
-        "235"
+        "225"
     ],
     "nozzle_temperature_initial_layer": [
         "215"
@@ -290,7 +290,7 @@
         "210"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "235"
+        "225"
     ],
     "nozzle_temperature_range_high": [
         "235"
