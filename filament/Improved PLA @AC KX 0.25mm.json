@@ -78,7 +78,7 @@
         "55"
     ],
     "textured_plate_temp_initial_layer": [
-        "70"
+        "60"
     ],
     "filament_settings_id": [
         "Improved PLA @AC KX 0.25mm"
@@ -101,7 +101,7 @@
         "20"
     ],
     "textured_plate_temp": [
-        "65"
+        "60"
     ],
     "hot_plate_temp": [
         "65"

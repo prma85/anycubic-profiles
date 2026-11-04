@@ -1,0 +1,62 @@
+{
+    "enable_pressure_advance": [
+        "1"
+    ],
+    "filament_deretraction_speed": [
+        "45"
+    ],
+    "filament_flow_ratio": [
+        "0.9789"
+    ],
+    "filament_max_volumetric_speed": [
+        "11"
+    ],
+    "filament_retract_when_changing_layer": [
+        "1"
+    ],
+    "filament_retraction_length": [
+        "0.8"
+    ],
+    "filament_retraction_speed": [
+        "40"
+    ],
+    "filament_settings_id": [
+        "Econofil PETG-CF @AC KS1"
+    ],
+    "filament_timestamp": "2026-10-04 23:48:21",
+    "filament_vendor": [
+        "Econofil"
+    ],
+    "filament_wipe": [
+        "1"
+    ],
+    "filament_wipe_distance": [
+        "0.6"
+    ],
+    "filament_z_hop": [
+        "0.4"
+    ],
+    "filament_z_hop_types": [
+        "Slope Lift"
+    ],
+    "from": "User",
+    "inherits": "KINGROON PETG-CF @Anycubic Kobra S1 0.6 nozzle",
+    "is_custom_defined": "0",
+    "name": "Econofil PETG-CF @AC KS1",
+    "nozzle_temperature": [
+        "275"
+    ],
+    "nozzle_temperature_BRASS": [
+        "275"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "275"
+    ],
+    "nozzle_temperature_initial_layer_BRASS": [
+        "275"
+    ],
+    "pressure_advance": [
+        "0.042"
+    ],
+    "version": "2.0.0.76"
+}

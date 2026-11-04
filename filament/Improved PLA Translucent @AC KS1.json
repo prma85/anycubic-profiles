@@ -116,10 +116,10 @@
         "245"
     ],
     "textured_plate_temp": [
-        "65"
+        "55"
     ],
     "textured_plate_temp_initial_layer": [
-        "70"
+        "55"
     ],
     "filament_settings_id": [
         "Improved PLA Translucent @AC KS1"

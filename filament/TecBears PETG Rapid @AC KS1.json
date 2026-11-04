@@ -1,7 +1,4 @@
 {
-    "activate_air_filtration": [
-        "1"
-    ],
     "activate_chamber_temp_control": [
         "1"
     ],
@@ -37,11 +34,14 @@
     "fan_max_speed_BRASS": [
         "50"
     ],
-    "filament_density": [
-        "1.27"
+    "fan_max_speed_HS": [
+        "40"
+    ],
+    "filament_cost": [
+        "25"
     ],
     "filament_deretraction_speed": [
-        "25"
+        "45"
     ],
     "filament_flow_ratio": [
         "0.95"
@@ -58,24 +58,38 @@
     "filament_retract_lift_enforce": [
         "All Surfaces"
     ],
-    "filament_retraction_length": [
-        "1.5"
+    "filament_retraction_minimum_travel": [
+        "nil"
     ],
     "filament_retraction_speed": [
-        "50"
+        "40"
+    ],
+    "filament_settings_id": [
+        "TecBears PETG Rapid @AC KS1"
+    ],
+    "filament_timestamp": "2026-10-05 23:04:19",
+    "filament_vendor": [
+        "TecBears"
+    ],
+    "filament_wipe_distance": [
+        "0.6"
     ],
     "filament_z_hop": [
-        "0.2"
+        "0.4"
     ],
     "filament_z_hop_types": [
         "Slope Lift"
     ],
+    "from": "User",
     "hot_plate_temp": [
         "70"
     ],
     "idle_temperature": [
         "175"
     ],
+    "inherits": "Anycubic PETG @Anycubic Kobra S1 0.4 nozzle",
+    "is_custom_defined": "0",
+    "name": "TecBears PETG Rapid @AC KS1",
     "nozzle_temperature": [
         "245"
     ],
@@ -103,21 +117,5 @@
     "temperature_vitrification": [
         "80"
     ],
-    "textured_plate_temp": [
-        "70"
-    ],
-    "filament_settings_id": [
-        "TecBears Rapid PETG @AC KS1"
-    ],
-    "filament_vendor": [
-        "TecBears"
-    ],
-    "filament_cost": [
-        "25"
-    ],
-    "from": "User",
-    "inherits": "Anycubic PETG @Anycubic Kobra S1 0.4 nozzle",
-    "is_custom_defined": "0",
-    "name": "TecBears Rapid PETG @AC KS1",
     "version": "1.3.2503.03"
 }

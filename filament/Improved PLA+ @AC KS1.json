@@ -81,10 +81,10 @@
         "230"
     ],
     "textured_plate_temp": [
-        "65"
+        "55"
     ],
     "textured_plate_temp_initial_layer": [
-        "70"
+        "55"
     ],
     "version": "1.3.2503.03"
 }
