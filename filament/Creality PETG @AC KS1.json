@@ -2,8 +2,29 @@
     "activate_air_filtration": [
         "1"
     ],
+    "activate_chamber_temp_control": [
+        "0"
+    ],
+    "adaptive_pressure_advance": [
+        "0"
+    ],
+    "adaptive_pressure_advance_bridges": [
+        "0"
+    ],
+    "adaptive_pressure_advance_model": [
+        "0,0,0\n0,0,0"
+    ],
+    "adaptive_pressure_advance_overhangs": [
+        "0"
+    ],
     "additional_cooling_fan_speed": [
         "10"
+    ],
+    "bed_type": [
+        "High Temp Plate"
+    ],
+    "chamber_temperature": [
+        "0"
     ],
     "close_fan_the_first_x_layers": [
         "2"
@@ -16,6 +37,9 @@
         "Anycubic Kobra S1 0.8 nozzle",
         "Anycubic Kobra S1 0.8 nozzle - Improved"
     ],
+    "compatible_printers_condition": "",
+    "compatible_prints": [],
+    "compatible_prints_condition": "",
     "complete_print_exhaust_fan_speed": [
         "100"
     ],
@@ -25,11 +49,29 @@
     "cool_plate_temp_initial_layer": [
         "60"
     ],
+    "default_filament_colour": [
+        ""
+    ],
     "dont_slow_down_outer_wall": [
         "1"
     ],
     "during_print_exhaust_fan_speed": [
         "100"
+    ],
+    "enable_overhang_bridge_fan": [
+        "1"
+    ],
+    "enable_pressure_advance": [
+        "1"
+    ],
+    "eng_plate_temp": [
+        "0"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "0"
+    ],
+    "fan_cooling_layer_time": [
+        "30"
     ],
     "fan_max_speed": [
         "40"
@@ -37,14 +79,51 @@
     "fan_max_speed_BRASS": [
         "50"
     ],
+    "fan_min_speed": [
+        "30"
+    ],
+    "filament_cooling_final_speed": [
+        "0"
+    ],
+    "filament_cooling_initial_speed": [
+        "0"
+    ],
+    "filament_cooling_moves": [
+        "0"
+    ],
+    "filament_cost": [
+        "33"
+    ],
     "filament_density": [
         "1.27"
     ],
     "filament_deretraction_speed": [
         "30"
     ],
+    "filament_diameter": [
+        "1.75"
+    ],
+    "filament_end_gcode": [
+        "; filament end gcode "
+    ],
     "filament_flow_ratio": [
         "0.95"
+    ],
+    "filament_id": "GF2F63F3",
+    "filament_is_support": [
+        "0"
+    ],
+    "filament_load_time": [
+        "42"
+    ],
+    "filament_loading_speed": [
+        "0"
+    ],
+    "filament_loading_speed_start": [
+        "0"
+    ],
+    "filament_long_retractions_when_cut": [
+        "nil"
     ],
     "filament_max_volumetric_speed": [
         "10"
@@ -52,23 +131,105 @@
     "filament_minimal_purge_on_wipe_tower": [
         "10"
     ],
+    "filament_multitool_ramming": [
+        "0"
+    ],
+    "filament_multitool_ramming_flow": [
+        "0"
+    ],
+    "filament_multitool_ramming_volume": [
+        "0"
+    ],
+    "filament_notes": [
+        ""
+    ],
+    "filament_ramming_parameters": [
+        "120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6"
+    ],
+    "filament_retract_before_wipe": [
+        "0%"
+    ],
+    "filament_retract_lift_above": [
+        "nil"
+    ],
     "filament_retract_lift_below": [
         "249"
     ],
     "filament_retract_lift_enforce": [
         "All Surfaces"
     ],
+    "filament_retract_restart_extra": [
+        "nil"
+    ],
+    "filament_retract_when_changing_layer": [
+        "1"
+    ],
+    "filament_retraction_distances_when_cut": [
+        "nil"
+    ],
     "filament_retraction_length": [
         "1.5"
     ],
+    "filament_retraction_minimum_travel": [
+        "2"
+    ],
     "filament_retraction_speed": [
         "40"
+    ],
+    "filament_settings_id": [
+        "Creality PETG @AC KS1"
+    ],
+    "filament_shrink": [
+        "100%"
+    ],
+    "filament_shrinkage_compensation_z": [
+        "100%"
+    ],
+    "filament_soluble": [
+        "0"
+    ],
+    "filament_stamping_distance": [
+        "0"
+    ],
+    "filament_stamping_loading_speed": [
+        "0"
+    ],
+    "filament_start_gcode": [
+        "; filament start gcode\n"
+    ],
+    "filament_toolchange_delay": [
+        "0"
+    ],
+    "filament_type": [
+        "PETG"
+    ],
+    "filament_unload_time": [
+        "0"
+    ],
+    "filament_unloading_speed": [
+        "0"
+    ],
+    "filament_unloading_speed_start": [
+        "0"
+    ],
+    "filament_vendor": [
+        "Creality "
+    ],
+    "filament_wipe": [
+        "1"
+    ],
+    "filament_wipe_distance": [
+        "2"
     ],
     "filament_z_hop": [
         "0.4"
     ],
     "filament_z_hop_types": [
         "Slope Lift"
+    ],
+    "from": "User",
+    "full_fan_speed_layer": [
+        "0"
     ],
     "hot_plate_temp": [
         "70"
@@ -79,6 +240,9 @@
     "idle_temperature": [
         "175"
     ],
+    "inherits": "",
+    "is_custom_defined": "0",
+    "name": "Creality PETG @AC KS1",
     "nozzle_temperature": [
         "235"
     ],
@@ -97,8 +261,17 @@
     "nozzle_temperature_initial_layer_HS": [
         "245"
     ],
+    "nozzle_temperature_range_high": [
+        "260"
+    ],
+    "nozzle_temperature_range_low": [
+        "220"
+    ],
     "overhang_fan_speed": [
         "100"
+    ],
+    "overhang_fan_threshold": [
+        "10%"
     ],
     "pressure_advance": [
         "0.064"
@@ -106,27 +279,35 @@
     "reduce_fan_stop_start_freq": [
         "0"
     ],
+    "required_nozzle_HRC": [
+        "3"
+    ],
+    "slow_down_for_layer_cooling": [
+        "1"
+    ],
+    "slow_down_layer_time": [
+        "12"
+    ],
     "slow_down_min_speed": [
         "40"
+    ],
+    "support_material_interface_fan_speed": [
+        "-1"
     ],
     "temperature_vitrification": [
         "80"
     ],
+    "textured_cool_plate_temp": [
+        "40"
+    ],
+    "textured_cool_plate_temp_initial_layer": [
+        "40"
+    ],
     "textured_plate_temp": [
         "75"
     ],
-    "filament_settings_id": [
-        "Creality PETG @AC KS1"
+    "textured_plate_temp_initial_layer": [
+        "75"
     ],
-    "filament_vendor": [
-        "Creality "
-    ],
-    "filament_cost": [
-        "33"
-    ],
-    "from": "User",
-    "inherits": "Anycubic PETG @Anycubic Kobra S1 0.4 nozzle",
-    "is_custom_defined": "0",
-    "name": "Creality PETG @AC KS1",
     "version": "1.3.2503.03"
 }

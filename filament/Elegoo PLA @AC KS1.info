@@ -1,5 +1,5 @@
-sync_info = create
+sync_info = update
 user_id = 
 setting_id = Elegoo PLA @AC KS1
-base_id = 
+base_id = Anycubic PLA @Anycubic Kobra S1 0.4 nozzle
 updated_time = 1785297530

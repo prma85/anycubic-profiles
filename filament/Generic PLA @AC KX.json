@@ -228,6 +228,9 @@
     "filament_toolchange_delay": [
         "0"
     ],
+    "filament_type": [
+        "PLA"
+    ],
     "filament_unloading_speed": [
         "0"
     ],

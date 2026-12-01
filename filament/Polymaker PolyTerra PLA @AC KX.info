@@ -1,5 +1,5 @@
-sync_info = create
+sync_info = update
 user_id = 
 setting_id = Polymaker PolyTerra PLA @AC KX
-base_id = 
+base_id = Anycubic PLA @Anycubic Kobra X 0.4 nozzle
 updated_time = 1785297531

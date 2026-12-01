@@ -99,6 +99,9 @@ Multi-nozzle profile: `[Brand] [Material] [Extra] @AC [Printer]`
 - Include the material token once: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`
 - Brand/material names must start uppercase for slicer alphabetical sorting.
 - Filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match case-sensitively.
+- Keep the internal target suffix; a fully materialized profile plus stable `filament_id`, `filament_type`, and `filament_settings_id` makes the UI display only the product alias.
+- Do not add JSON `type`, `setting_id`, or `instantiation` to custom profiles; the slicer removes them on save and stores setting identity in `.info`.
+- Share one `filament_id` across KS1/KX/0.25mm variants of the same vendor/product, but never across different products.
 - KX prefix (not KSX) for Kobra X profiles.
 
 ### Profile Format (Simplified Slicer-Compatible)

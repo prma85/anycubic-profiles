@@ -138,6 +138,7 @@
     "filament_flow_ratio": [
         "0.98"
     ],
+    "filament_id": "GFE68C9B",
     "filament_is_support": [
         "0"
     ],
@@ -226,6 +227,9 @@
     "filament_toolchange_delay": [
         "0"
     ],
+    "filament_type": [
+        "PLA"
+    ],
     "filament_unloading_speed": [
         "90"
     ],
@@ -267,6 +271,7 @@
     "ironing_fan_speed": [
         "-1"
     ],
+    "is_custom_defined": "0",
     "name": "Improved PLA @AC KX",
     "nozzle_temperature": [
         "220"

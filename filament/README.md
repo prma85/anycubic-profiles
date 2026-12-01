@@ -27,8 +27,11 @@ This inheritance model was tested and confirmed to load correctly in the slicer 
 Multi-nozzle profile (covers 0.4mm + 0.6mm + 0.8mm): `[Brand] [Material] [Extra] @AC [Printer]`
 0.25mm child profile: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
 Keep the material token once. Example: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`.
+Place the base material before variant descriptors: `Creality PLA Hyper Galaxy`, `Elegoo PETG Rapid`, `Prusament PETG Galaxy`. Preserve established commercial product lines such as `Polymaker PolyLite PLA` when that is the actual product name.
 Brand/material names and identities are case-sensitive; the filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match exactly.
 Keep `@AC KS1/KX` in the internal identity. The slicer may display only the product alias before `@`, as it does for system profiles.
+Selectable custom filament files follow the slicer-saved format: shared product `filament_id`, `filament_type`, `filament_settings_id`, and `name`. Omit JSON `type`, `setting_id`, and `instantiation`; the slicer stores `setting_id` in the paired `.info` and removes those transient JSON fields on save.
+Active selectable profiles are fully materialized with `inherits=""`. This matches the slicer's save behavior and makes the UI display the product alias without the internal printer target suffix.
 Do not store duplicate selectable profiles under `filament/base/`.
 
 Examples:

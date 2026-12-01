@@ -49,11 +49,16 @@ Do not mix responsibilities between layers.
 - Pattern: `[Brand] [Material] [Extra] @AC [Printer]`
 - For 0.25mm: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
 - Omit duplicated material text; for example use `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`
+- Place the base material before descriptors, e.g. `Creality PLA Hyper Galaxy`, `Elegoo PETG Rapid`, `Prusament PETG Galaxy`
+- Preserve established product-line names where the material is part of the official line, e.g. `Polymaker PolyLite PLA`
 - Examples: `Bambu PLA Matte @AC KX`, `Soleyin PLA UF @AC KS1`, `Bambu PLA Matte @AC KX 0.25mm`
 - **Brand/material names MUST start with uppercase** (ESun not eSun, IBoss not iBOSS)
 - KS1 and KX are separate — never merge into one file
 - File stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match with case-sensitive exactness
 - Keep `@AC KS1/KX` in the internal identity even when the slicer UI displays the product alias without the target suffix
+- Preserve the slicer-saved custom header shape: stable `filament_id`, `filament_type`, `filament_settings_id`, and `name`; omit `type`, JSON `setting_id`, and `instantiation` because the slicer removes them on save
+- Active custom filament profiles must be fully materialized with `inherits=""` so the UI displays the alias before `@` and saves in place
+- KS1/KX/nozzle variants of the same vendor/product share one `filament_id`; different vendor/products use different IDs
 - Do not keep duplicate full profiles under `filament/base/`; one selectable user identity must map to one JSON file
 
 ### Process

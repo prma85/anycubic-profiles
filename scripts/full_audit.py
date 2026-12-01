@@ -20,9 +20,9 @@ SYS = 'C:/Users/pandrade/AppData/Roaming/AnycubicSlicerNext/system/Anycubic/fila
 FILAMENT_DIR = 'filament'
 
 # ── Reference data ────────────────────────────────────────────────────────────
-BANNED_KEYS = {'type', 'setting_id', 'filament_id', 'instantiation',
-               'filament_type', 'bed_type', 'filament_load_time',
-               'filament_unload_time', 'filament_prime_volume'}
+BANNED_KEYS = {'type', 'setting_id', 'instantiation', 'bed_type',
+               'filament_load_time', 'filament_unload_time',
+               'filament_prime_volume'}
 
 TEMP_KEYS = ['nozzle_temperature', 'nozzle_temperature_initial_layer',
              'nozzle_temperature_BRASS', 'nozzle_temperature_initial_layer_BRASS',
@@ -167,11 +167,16 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
         E(name, 'A-info', '.info file missing')
     else:
         info_sid = None
+        info_base_id = None
         for line in open(info_path, encoding='utf-8'):
             if line.strip().startswith('setting_id'):
                 info_sid = line.split('=',1)[1].strip()
+            if line.strip().startswith('base_id'):
+                info_base_id = line.split('=',1)[1].strip()
         if info_sid != name:
             E(name, 'A-info', f'.info setting_id mismatch: {info_sid!r} != {name!r}')
+        if inh and not info_base_id:
+            E(name, 'A-info', '.info base_id is required for inherited profiles')
 
     stem = os.path.splitext(os.path.basename(fpath))[0]
     if stem != name:
@@ -180,6 +185,13 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
     fsi = get(d, 'filament_settings_id')
     if fsi and fsi != name:
         E(name, 'A-identity', f'filament_settings_id {fsi!r} != name {name!r}')
+    if d.get('inherits') != '':
+        E(name, 'A-system-shape',
+          f'active profile inherits {d.get("inherits")!r}; expected flattened profile with inherits=""')
+    if not d.get('filament_id'):
+        E(name, 'A-system-shape', 'filament_id is missing')
+    if not d.get('filament_type'):
+        E(name, 'A-system-shape', 'filament_type is missing')
 
     # ── B. Inheritance ────────────────────────────────────────────────────────
     if inh and inh not in user_profiles and inh not in sys_profiles:
