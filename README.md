@@ -1,6 +1,6 @@
 # Anycubic Custom Profiles - User 651589
 
-Last updated: 2026-07-28
+Last updated: 2026-12-01
 
 ## Repository Purpose
 
@@ -11,7 +11,7 @@ This folder contains custom Anycubic Slicer Next overlays:
 
 Design goal:
 - Keep custom values where improvements are proven.
-- Inherit from parent profiles for everything else.
+- Materialize active filament profiles fully so Anycubic Slicer Next saves them in place.
 - Keep process strategies reusable across Kobra S1 and Kobra X for the same nozzle size when practical.
 
 ## Documentation Map
@@ -71,16 +71,17 @@ PETG process variants intentionally diverge in bridge and support behavior. Pres
 
 ## Filament Strategy Summary
 
-Filaments are printer-scoped. One profile per material per printer covers 0.4mm, 0.6mm, and 0.8mm nozzles via compatible_printers. A separate 0.25mm child captures the only genuine nozzle-size dependency (−5°C temp, MVS cap 3 mm³/s, −0.2mm retraction).
+Filaments are printer-scoped. One profile per material per printer covers 0.4mm, 0.6mm, and 0.8mm nozzles via compatible_printers. A separate standalone 0.25mm profile captures the only genuine nozzle-size dependency (−5°C temp, MVS cap 3 mm³/s, −0.2mm retraction).
 
-Current model (updated 2026-07-28):
-- KS1 and KX each have one multi-nozzle base profile per material (no nozzle suffix for 0.4/0.6/0.8).
-- 0.25mm child inherits from the multi-nozzle parent and carries only its deltas.
-- Standard PLA brands inherit from `Improved PLA @AC KS1/KX` rather than directly from the system parent, giving a deeper chain that carries calibrated retraction, z-hop, fan, and temperature settings.
-- Translucent PLA profiles inherit from `Improved PLA Translucent @AC KS1/KX` (fan=0%, 230/235°C, flow 1.01, MVS 8 mm³/s flat).
-- Translucent PETG brand profiles (Prusament, ESun, Sovol, IEMAI) inherit from `Improved PETG Translucent @AC KS1/KX` (fan=0%, 260°C KS1 / 252°C KX, MVS 5 mm³/s flat).
-- 0.25mm variants keep only keys that differ from the multi-nozzle parent.
-- Keep version in all filament profiles.
+Current model (updated 2026-12-01):
+- KS1 and KX remain separate printer-specific calibrations, including flow ratio, pressure advance, cooling, and temperatures.
+- Active user presets are fully materialized with `inherits=""`; use system/manufacturer profiles as derivation sources, then flatten the resolved result.
+- Multi-nozzle profiles cover 0.4mm/0.6mm/0.8mm. 0.25mm profiles are flattened separately with the standard −5°C temperature, MVS 3 cap, and −0.2mm retraction deltas.
+- Internal identities use `[Brand] [Material] [Extra] @AC [Printer]`. The slicer UI displays the alias before `@`, so custom labels are suffixless without merging KS1/KX calibrations.
+- Product identity is materialized through stable `filament_id`; all printer/nozzle variants of one product share it. Different products do not.
+- User JSON follows the slicer save format: keep `filament_id`, `filament_type`, `filament_settings_id`, `name`, and `version`; omit JSON `type`, `setting_id`, and `instantiation`.
+- Every profile has one paired `.info` with matching `setting_id`, an inherited `base_id`, and `sync_info=update`.
+- Keep `version` in all profiles and never keep duplicate selectable copies under `filament/base/`.
 
 For full details and inventory, see filament/README.md.
 
@@ -161,10 +162,11 @@ If any required gate fails, status must be: STOP - insufficient validation.
 
 ## How user and system work together
 
-Custom files in user/651589 are overlays, while vendor defaults live under system/Anycubic.
+Vendor defaults live under `system/Anycubic` and serve as derivation/validation sources. Active custom filament files in `user/651589` are fully resolved standalone presets.
 
 Rule of thumb:
-- If a key is absent in a custom profile, parent behavior applies.
-- If a key is present, custom value overrides parent behavior.
+- Active filament presets use `inherits=""`; all effective settings required for the print are stored in the user file.
+- Process and machine profiles may remain overlays; absent keys inherit from their declared parent.
+- `.info base_id` records the source used to derive/save the standalone filament preset.
 
-This keeps maintenance manageable while preserving targeted custom tuning.
+This matches Anycubic Slicer Next's save behavior, prevents UI pruning/duplicate creation, and preserves separate KS1/KX calibration.

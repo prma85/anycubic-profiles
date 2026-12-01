@@ -51,13 +51,29 @@ Machine  →  Filament  →  Process
 - Never modify files under `system/Anycubic/` (vendor defaults, not git-tracked)
 - Never exceed layer height > 0.75 × nozzle diameter
 - Hardened Steel temp: +5°C on HS keys for PLA, +10°C for PETG — never on range_low/range_high
-- Profile `name` field must exactly match filename stem (slicer resolves `inherits` by this)
-- `.info` files: `sync_info=create`, `user_id=` empty, `setting_id=<filename stem>`
+- Active custom filament profiles are fully materialized and use `inherits=""`; derive from the correct system/manufacturer source, then flatten the effective result
+- Product aliases are material-first: `{Vendor} {Material} {Variant}`, for example `Creality PLA Hyper Galaxy` and `Elegoo PETG Rapid`
+- Preserve established commercial product names where the official line places the material later, such as `Polymaker PolyLite PLA`
+- Internal file stem, `name`, and `filament_settings_id` match exactly and retain the `@AC KS1/KX` target suffix; the UI displays the alias before `@`
+- Keep a stable `filament_id` shared by KS1/KX/nozzle variants of the same product; different products must have different IDs
+- Custom JSON follows the slicer-saved format: keep `filament_id`, `filament_type`, `filament_settings_id`, and `version`; omit JSON `type`, `setting_id`, and `instantiation`
+- `.info` files use `sync_info=update`, empty `user_id`, matching `setting_id`, and the source system `base_id`
+- Do not keep duplicate selectable profiles in `filament/base/`; every active identity maps to one JSON file
+- `filament_type` remains the base material (`PLA`, `PETG`, etc.); `+`, Matte, Silk, Rapid, HS, Galaxy, and similar words are product variants, not material types
 
 ## File Pair Rule
 
 Every `.json` profile must have a matching `.info` file with aligned `setting_id`.
 When creating new profiles, always create both files.
+For case-only renames on Windows, rename through a temporary filename before applying the final uppercase/canonical name.
+
+## Validation
+
+Before completing profile changes:
+- Run `python scripts/full_audit.py`
+- Run `python scripts/final_mvs_audit.py`
+- Restart Anycubic Slicer Next and verify the final loader log has zero `user/651589` profile errors
+- Save one affected profile in the UI and confirm it updates the existing file pair without creating a duplicate
 
 ## Scope of This Repo
 

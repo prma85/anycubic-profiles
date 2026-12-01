@@ -1,6 +1,6 @@
 # SKILLS.md — Slicer, Printer, and Filament Knowledge Base
 
-Last updated: 2026-07-28
+Last updated: 2026-12-01
 Scope: Anycubic Slicer Next (OrcaSlicer-based), Kobra S1, Kobra X
 
 ---
@@ -10,8 +10,9 @@ Scope: Anycubic Slicer Next (OrcaSlicer-based), Kobra S1, Kobra X
 ### Anycubic Slicer Next
 - Based on OrcaSlicer. All OrcaSlicer filament/process JSON keys apply.
 - BambuStudio profiles are NOT directly compatible — see Section 7.
-- Profile resolution: user `inherits` chain resolves user files first, then `system/Anycubic/`.
-- The `name` field is the identity key used by `inherits` — it must exactly match the filename stem.
+- Profile resolution for overlay profiles checks user `inherits` targets first, then `system/Anycubic/`.
+- Active custom filament profiles are flattened with `inherits=""`; process and machine profiles may still use live inheritance.
+- The `name` field is the profile identity and must exactly match the filename stem for both overlay and flattened presets.
 
 ### Three-Tier System
 ```
@@ -20,17 +21,18 @@ Machine (hardware) → Filament (material) → Process (strategy)
 Each tier can only override the tier above it, not skip levels.
 
 ### File Format
-- `.json` — profile settings (inheritance overlay)
+- `.json` — profile settings (flattened filament snapshot, or inheritance overlay for process/machine)
 - `.info` — sync metadata
   ```
-  sync_info = create
+  sync_info = update
   user_id =
   setting_id = <exact filename stem>
+  base_id = <system/manufacturer source setting_id>
   updated_time = <unix epoch>
   ```
-- Keys absent in a child profile are inherited from parent.
-- Keys present in a child override the parent value.
-- Remove keys from children when they match the parent exactly (keep files minimal).
+- For process/machine overlays, absent keys inherit from the parent and present keys override it.
+- Active filament profiles store the resolved values; do not prune them based on a derivation source.
+- Parent-minimization guidance applies only to live process/machine overlays.
 
 ---
 
@@ -58,7 +60,7 @@ These differences drive why filament profiles must remain separate per printer f
 
 **Rule for creating KX profiles from KS1:** Apply hardware-structural deltas (fan, plate temps, filtration). Copy calibration values (nozzle temps, MVS, retraction, flow). Never blindly copy `flow_ratio` and `pressure_advance` — let these inherit from the KX system parent.
 
-**Rule:** Never inherit KX filament profiles from KS1 user profiles. Always inherit from the matching system parent for the correct printer family.
+**Rule:** Never derive KX filament values from KS1 user inheritance. Start with the matching KS1/KX source for the intended calibration policy, then materialize KX independently.
 
 ### Nozzle Variants Available
 Both printers support: 0.25mm, 0.4mm, 0.6mm, 0.8mm
@@ -71,30 +73,21 @@ Both printers support: 0.25mm, 0.4mm, 0.6mm, 0.8mm
 
 ## 3. Filament Profile Architecture
 
-### Inheritance Chain
+### Derivation and Storage Model
 
-Standard brand profile (multi-nozzle — covers 0.4mm, 0.6mm, 0.8mm):
+Use inheritance only while deriving the effective calibration:
 ```
-System parent (e.g. Anycubic PLA @Anycubic Kobra S1 0.4 nozzle)
-    └── user multi-nozzle (e.g. Elegoo PLA @AC KS1)
-            └── user 0.25mm (e.g. Elegoo PLA @AC KS1 0.25mm)
-```
-
-Deeper chain for standard PLA brands (inherit from calibrated user base, not system directly):
-```
-System parent (e.g. Anycubic PLA @Anycubic Kobra S1 0.4 nozzle)
-    └── Improved PLA @AC KS1   ← user calibration base (multi-nozzle)
-            └── EconoFil PLA @AC KS1  ← brand overlay (inherits Improved, not system)
-                    └── EconoFil PLA @AC KS1 0.25mm
+System/manufacturer source
+    └── effective KS1 or KX calibration
+            └── apply printer/nozzle deltas
+                    └── write standalone active profile (`inherits=""`)
 ```
 
-Key rule: Standard PLA brands should inherit from `Improved PLA @AC KS1/KX` (not directly from the system parent) because Improved PLA carries the calibrated retraction, z-hop, fan, and temperature settings. Only the brand-specific differences need to be in the brand overlay.
-
-KX chain is identical but rooted in KX system parent and KX user multi-nozzle profile.
+The source relationship may be encoded in `.info base_id`, but the active user JSON must be fully materialized. This matches Anycubic Slicer Next's save behavior and prevents alias pruning or duplicate file creation.
 
 ### Naming Convention
 Multi-nozzle profile: `[Brand] [Material] [Extra] @AC [Printer]`
-0.25mm child: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
+0.25mm profile: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
 - Examples: `Elegoo PLA @AC KS1`, `Elegoo PLA @AC KS1 0.25mm`, `Bambu PLA Matte @AC KX`
 - Include the material token once: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`
 - Brand/material names must start uppercase for slicer alphabetical sorting.
@@ -102,14 +95,20 @@ Multi-nozzle profile: `[Brand] [Material] [Extra] @AC [Printer]`
 - Keep the internal target suffix; a fully materialized profile plus stable `filament_id`, `filament_type`, and `filament_settings_id` makes the UI display only the product alias.
 - Do not add JSON `type`, `setting_id`, or `instantiation` to custom profiles; the slicer removes them on save and stores setting identity in `.info`.
 - Share one `filament_id` across KS1/KX/0.25mm variants of the same vendor/product, but never across different products.
+- Place the base material before variant descriptors: `Creality PLA Hyper Galaxy`, `Elegoo PETG Rapid`, `Prusament PETG Galaxy`.
+- Preserve established product-line names, such as `Polymaker PolyLite PLA`.
 - KX prefix (not KSX) for Kobra X profiles.
 
 ### Profile Format (Simplified Slicer-Compatible)
 
-As of 2026-05-25 all profiles use the simplified format generated by the slicer UI:
+As of 2026-12-01 active profiles use the flattened format generated by the slicer UI on save:
 
 **No longer included in user profiles:**
-- `type`, `setting_id`, `filament_id`, `instantiation`, `filament_type`, `bed_type`, `filament_load_time`, `filament_unload_time`
+- `type`, JSON `setting_id`, `instantiation`, `bed_type`, `filament_load_time`, `filament_unload_time`, `filament_prime_volume`
+
+**Still required for product identity:**
+- Stable `filament_id` shared by all printer/nozzle variants of one vendor/product
+- `filament_type` as the base material (`PLA`, `PETG`, etc.); product variants such as `+`, Matte, Silk, Rapid, HS, and Galaxy belong in the name
 
 **Sort order:**
 1. Content keys (alphabetical a→z)
@@ -117,7 +116,8 @@ As of 2026-05-25 all profiles use the simplified format generated by the slicer 
 
 ### Required Keys in Every Filament Profile
 - `from`, `is_custom_defined`, `name`, `inherits`, `version`
-- `filament_settings_id`, `filament_vendor`, `compatible_printers`
+- `inherits` is `""` for active custom profiles
+- `filament_id`, `filament_type`, `filament_settings_id`, `filament_vendor`, `compatible_printers`
 - All 6 nozzle temperature keys: `nozzle_temperature`, `nozzle_temperature_initial_layer`, `nozzle_temperature_BRASS`, `nozzle_temperature_initial_layer_BRASS`, `nozzle_temperature_HS`, `nozzle_temperature_initial_layer_HS`
 
 ---

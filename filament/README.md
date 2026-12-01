@@ -1,31 +1,32 @@
 # Filament Configuration Guide - User 651589
 
-Last updated: 2026-07-28
+Last updated: 2026-12-01
 Framework: Anycubic Slicer Next (OrcaSlicer-based)
 Scope: Custom filament profiles for Anycubic Kobra S1 and Anycubic Kobra X
 
 ## Architecture Summary
 
-Filaments are printer-scoped. One profile per material per printer covers 0.4mm, 0.6mm, and 0.8mm nozzles via `compatible_printers`. A separate 0.25mm child profile captures the only genuine nozzle-size dependency.
+Filaments are printer-scoped. One profile per material per printer covers 0.4mm, 0.6mm, and 0.8mm nozzles via `compatible_printers`. A separate standalone 0.25mm profile captures the only genuine nozzle-size dependency.
 
-Current inheritance model:
-- KS1 and KX each have one base profile per material (no nozzle suffix for 0.4/0.6/0.8).
-- 0.25mm inherits from the matching multi-nozzle parent and carries only its deltas.
-- **Brand PLA profiles** inherit from `Improved PLA @AC KS1/KX` (not directly from system parent).
-- **Brand PLA+ profiles** inherit from `Improved PLA+ @AC KS1/KX`.
-- `EconoFil PLA` inherits from `Improved PLA` directly (already correct parent).
-- **PLA Translucent profiles** inherit from `Improved PLA Translucent @AC KS1/KX`.
-- **Brand PETG Translucent profiles** (Prusament, ESun, Sovol, IEMAI) inherit from `Improved PETG Translucent @AC KS1/KX` (not directly from system parent).
-- Specialty PLA (Matte, Silk, Galaxy, Metal, Glow) retain system specialty parents with explicit bed temp overrides.
-- 0.25mm variants keep only keys that differ from their multi-nozzle parent.
+Current storage model:
+- KS1 and KX each have one active multi-nozzle profile per material (0.4/0.6/0.8).
+- 0.25mm is stored as a separate active profile with resolved nozzle deltas.
+- Active profiles are fully materialized with `inherits=""`; this is required for stable UI alias display and save-in-place behavior.
+- Source profiles may use inheritance during derivation. Resolve them before storing the user preset.
+- Derive **brand PLA profiles** from `Improved PLA @AC KS1/KX`.
+- Derive **brand PLA+ profiles** from `Improved PLA+ @AC KS1/KX`.
+- Derive `EconoFil PLA` from `Improved PLA`.
+- Derive **PLA Translucent profiles** from `Improved PLA Translucent @AC KS1/KX`.
+- Derive **brand PETG Translucent profiles** (Prusament, ESun, Sovol, IEMAI) from `Improved PETG Translucent @AC KS1/KX`.
+- Specialty PLA (Matte, Silk, Galaxy, Metal, Glow) uses the matching system specialty source with explicit bed-temperature overrides before flattening.
 - version is always retained.
 
-This inheritance model was tested and confirmed to load correctly in the slicer UI.
+This flattened model was tested and confirmed to load and save correctly in the slicer UI.
 
 ## Naming Convention
 
 Multi-nozzle profile (covers 0.4mm + 0.6mm + 0.8mm): `[Brand] [Material] [Extra] @AC [Printer]`
-0.25mm child profile: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
+0.25mm profile: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
 Keep the material token once. Example: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`.
 Place the base material before variant descriptors: `Creality PLA Hyper Galaxy`, `Elegoo PETG Rapid`, `Prusament PETG Galaxy`. Preserve established commercial product lines such as `Polymaker PolyLite PLA` when that is the actual product name.
 Brand/material names and identities are case-sensitive; the filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match exactly.
@@ -50,10 +51,12 @@ Profile counts currently present:
 
 1. Keep KS1 and KX separate.
 2. Do not collapse printer families into one profile.
-3. Keep .json and .info pairs synchronized.
-4. Keep filament_settings_id, setting_id, and filename aligned.
-5. Keep profile overrides minimal and intentional.
-6. Never remove version.
+3. Keep `.json` and `.info` pairs synchronized.
+4. Match filename, `name`, `filament_settings_id`, and `.info setting_id` exactly.
+5. Keep one `filament_id` per vendor/product across printer/nozzle variants.
+6. Set `filament_type` to the base material; plus/variant words belong in the product alias.
+7. Keep active profiles flattened and preserve resolved calibrated values.
+8. Never remove `version`.
 
 ## Nozzle Transition Rules (updated 2026-07-28)
 
@@ -61,7 +64,7 @@ Research finding: nozzle diameter does not require changes to temperature, MVS, 
 
 **Profile structure:** One profile per material per printer covers 0.4mm + 0.6mm + 0.8mm via compatible_printers. A separate 0.25mm profile captures the only genuine nozzle-size dependency.
 
-### 0.25mm deltas (vs the multi-nozzle parent profile)
+### 0.25mm deltas (vs the derived multi-nozzle baseline)
 
 | Parameter | 0.25mm |
 |-----------|--------|
@@ -107,7 +110,7 @@ KX uses flat 60°C because bedslinger thermal cycling during oscillation require
 
 ### EconoFil PLA (calibrated reference profile, 2026-07-01)
 
-EconoFil is the calibrated reference for economic-tier PLA. Values below are the multi-nozzle profile anchors (apply unchanged to 0.4mm, 0.6mm, and 0.8mm). The 0.25mm child applies the standard 0.25mm deltas.
+EconoFil is the calibrated reference for economic-tier PLA. Values below are the multi-nozzle profile anchors (apply unchanged to 0.4mm, 0.6mm, and 0.8mm). The standalone 0.25mm profile applies the standard 0.25mm deltas.
 
 **KS1 0.4mm (brass nozzle)**:
 - `nozzle_temperature`: 210°C, `nozzle_temperature_initial_layer_BRASS`: 220°C (first layer needs +10°C for PEI adhesion)
@@ -145,7 +148,7 @@ Improved profiles act as the parent overlay for third-party filament of each mat
 
 ### PLA-family retraction pattern (EconoFil-calibrated)
 
-Applied to Improved PLA, PLA+, PLA Silk Dual, PLA Translucent. The multi-nozzle parent carries the 0.4mm retraction anchor; the 0.25mm child applies −0.2mm retraction delta. PLA Silk Dual keeps `filament_z_hop_types: "Spiral Lift"` (multi-color needs spiral for color-swap wipe reduction) — all others use "Slope Lift".
+Applied to Improved PLA, PLA+, PLA Silk Dual, PLA Translucent. The multi-nozzle baseline carries the 0.4mm retraction anchor; the standalone 0.25mm profile applies a −0.2mm retraction delta. PLA Silk Dual keeps `filament_z_hop_types: "Spiral Lift"` (multi-color needs spiral for color-swap wipe reduction) — all others use "Slope Lift".
 
 | Key | KS1 (brass) | KX (HS) |
 |---|---|---|
@@ -276,10 +279,10 @@ Cooling fan freezes the extruded bead before it can fully flatten and fuse with 
 KX runs ~8°C cooler than KS1 to prevent heat-creep in the multi-channel ACE toolhead at slow print speeds.
 
 ### Nozzle size and translucent variants
-Translucent profiles use the same temperature and MVS values for 0.4mm, 0.6mm, and 0.8mm nozzles. The 0.25mm child inherits the standard 0.25mm deltas (−5°C, MVS cap 3 mm³/s, −0.2mm retraction).
+Translucent profiles use the same temperature and MVS values for 0.4mm, 0.6mm, and 0.8mm nozzles. The standalone 0.25mm profile applies the standard deltas (−5°C, MVS cap 3 mm³/s, −0.2mm retraction).
 
 ### Brand profiles
-All brand PETG translucent profiles (Prusament, ESun, Sovol, IEMAI) inherit from `Improved PETG Translucent @AC KS1/KX 0.4mm`. Brands with their own calibrated temps (Sovol 235°C, IEMAI 250°C) keep explicit temp overrides in their profiles.
+All brand PETG translucent profiles (Prusament, ESun, Sovol, IEMAI) are derived from `Improved PETG Translucent @AC KS1/KX 0.4mm` and flattened. Brands with their own calibrated temps (Sovol 235°C, IEMAI 250°C) retain those values in the standalone profile.
 
 ## Nozzle MVS Rules (updated 2026-07-28)
 
@@ -289,25 +292,30 @@ The only adjustment is for 0.25mm: MVS is capped at 3 mm³/s regardless of the p
 
 ## Profile Format Rules (slicer-compatible simplified format)
 
-As of 2026-05-25 all profiles use the simplified format that matches what the slicer generates when editing through the UI:
+As of 2026-12-01 active profiles use the format actually produced by Anycubic Slicer Next on save:
 
-1. **No header fields** — drop `type`, `setting_id`, `filament_id`, `instantiation`, `filament_type`, `bed_type`
-2. **No redundant keys** — any key with the exact same value as the parent is removed
-3. **Alphabetical order** — content keys (a–z), then identity keys (a–z): `filament_settings_id`, `filament_vendor`, `from`, `inherits`, `is_custom_defined`, `name`, `version`
-4. `compatible_printers` is only present when it differs from parent
+1. Omit JSON `type`, `setting_id`, and `instantiation`; the slicer removes them on save.
+2. Keep stable `filament_id` and `filament_type`.
+3. Keep `inherits=""` in active selectable profiles.
+4. Match filename stem, `name`, `filament_settings_id`, and paired `.info setting_id`.
+5. Use `.info base_id` for the source system/manufacturer setting identity.
+6. Keep the profile's resolved effective values; this is not a parent-overlay child format.
 
 ## Editing Workflow
 
-1. Edit the multi-nozzle parent (no nozzle suffix) for all shared material behavior — this covers 0.4mm, 0.6mm, and 0.8mm nozzles.
-2. If a 0.25mm child exists, verify it contains only: −5°C temp, MVS cap 3 mm³/s, −0.2mm retraction length. Remove any other keys that now match the parent.
-3. Validate inheritance targets and JSON syntax.
-4. Refresh .info timestamps when bulk updates are made.
+1. Select the correct source-of-truth profile and resolve its effective values.
+2. Apply KS1/KX hardware deltas and preserve calibrated flow, PA, cooling, and temperature behavior.
+3. For 0.25mm, apply −5°C temperature, MVS cap 3 mm³/s, and −0.2mm retraction to a standalone flattened profile.
+4. Keep `inherits=""` in every active custom filament profile.
+5. Validate JSON, identities, product IDs, `.info setting_id/base_id`, and compatibility.
+6. Restart the slicer and inspect the log for `user/651589` load errors.
+7. Save one affected profile in the UI and confirm no duplicate file is created.
 
 ## Validation Checklist
 
 After filament edits, verify:
 - JSON syntax parses successfully.
-- Inheritance target exists.
+- Active filament `inherits` is `""`; any process/machine inheritance target exists.
 - Profile IDs and info setting_id remain aligned.
 - Compatibility matches printer and nozzle intent.
 - Safety constraints remain valid.

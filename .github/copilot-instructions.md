@@ -1,6 +1,6 @@
 # Copilot Instructions — User 651589 Anycubic Profiles
 
-Last updated: 2026-05-25
+Last updated: 2026-12-01
 
 ## Purpose
 
@@ -26,8 +26,8 @@ For repository architecture and machine notes see **`../README.md`**.
 
 ## Primary Objectives
 
-- Preserve inheritance-driven architecture — child files override only what differs
-- Apply small, auditable overrides — no wholesale rewrites of parent content
+- Derive changes from the correct system/manufacturer source, then store active filament presets in the slicer-compatible flattened format
+- Apply small, auditable changes while preserving resolved calibration behavior
 - Keep KS1 and KX filament families strictly separate
 - Keep process profiles shared between S1 and X for the same nozzle size
 
@@ -75,17 +75,16 @@ Do not mix responsibilities between layers.
 ## Filament Inheritance Rules
 
 ```
-KS1 system parent
-    └── KS1 user profile  ← covers 0.4mm + 0.6mm + 0.8mm via compatible_printers
-            └── KS1 user 0.25mm profile  ← inherits KS1 user profile
+KS1 source profile ──derive + flatten──> active KS1 user profile (`inherits=""`)
 
-KX system parent
-    └── KX user profile  ← covers 0.4mm + 0.6mm + 0.8mm via compatible_printers
-            └── KX user 0.25mm profile  ← inherits KX user profile
+KX source profile ──derive + flatten──> active KX user profile (`inherits=""`)
+
+0.25mm source effective values ──apply nozzle deltas──> active standalone 0.25mm profile
 ```
 
 - KX must **never** inherit from KS1 user profiles
-- 0.25mm profiles keep only keys that differ from their parent (temp −5°C, MVS cap 3, retraction −0.2mm)
+- Active profiles contain resolved values; `inherits=""` is mandatory so UI saves update the same file
+- 0.25mm profiles are flattened with the standard deltas (temp −5°C, MVS cap 3, retraction −0.2mm)
 - `version` is always retained in every file
 
 ---
@@ -218,19 +217,22 @@ PETG profiles deviate intentionally (larger gaps to prevent fusing) — do not f
 
 Every `.json` profile must have a paired `.info`:
 ```
-sync_info = create
+sync_info = update
 user_id =
 setting_id = <exact filename stem>
+base_id = <system/manufacturer source setting_id>
 updated_time = <unix epoch>
 ```
+
+Newly created pairs may briefly start as `create`, but active saved profiles must use `sync_info = update`.
 
 ---
 
 ## Change Discipline
 
-- Keep child files minimal — remove keys that match parent exactly
+- Active filament files are flattened standalone snapshots; do not remove required values merely because they match a derivation source
 - Keep IDs coherent: `name` = `filament_settings_id`/`print_settings_id` = filename stem = `.info` `setting_id`
-- Prefer inheritance over duplication
+- Use inheritance as a derivation mechanism, not the saved user-profile storage mechanism
 - Stage only intentionally changed files in git commits
 - Never commit gcode files
 
@@ -262,9 +264,10 @@ After any change:
 - [ ] `name` = filename stem exactly
 - [ ] `filament_settings_id` / `print_settings_id` matches name
 - [ ] `.info` exists with matching `setting_id`
-- [ ] `inherits` target exists
+- [ ] Active filament `inherits` is `""`; process/machine inheritance targets exist
 - [ ] `compatible_printers` covers intended scope
-- [ ] No keys duplicated from parent (except `version`)
+- [ ] Shared `filament_id` is identical across KS1/KX/nozzle variants of the same product
+- [ ] `.info` `base_id` identifies the derivation source
 - [ ] Hardened Steel temps correct
 - [ ] `nozzle_temperature_initial_layer_HS` ≤ `nozzle_temperature_range_high`
 - [ ] Layer height ≤ 0.75 × nozzle diameter
