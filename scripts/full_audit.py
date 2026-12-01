@@ -106,6 +106,7 @@ for f in glob.glob(f'{SYS}/*.json'):
 
 user_profiles = {}
 audited_profiles = {}
+profile_paths_by_name = {}
 for f in sorted(glob.glob(f'{FILAMENT_DIR}/**/*.json', recursive=True)):
     with open(f, encoding='utf-8') as fp:
         try: d = json.load(fp)
@@ -114,6 +115,7 @@ for f in sorted(glob.glob(f'{FILAMENT_DIR}/**/*.json', recursive=True)):
     name = d.get('name','')
     profile = (f.replace('\\','/'), d)
     user_profiles[name] = profile
+    profile_paths_by_name.setdefault(name, []).append(profile[0])
     relative_path = os.path.relpath(f, FILAMENT_DIR).replace('\\', '/')
     if '/' not in relative_path:
         audited_profiles[name] = profile
@@ -133,6 +135,11 @@ findings = {'ERROR': [], 'WARN': [], 'INFO': []}
 def E(profile, check, msg): findings['ERROR'].append((profile, check, msg))
 def W(profile, check, msg): findings['WARN'].append((profile, check, msg))
 def I(profile, check, msg): findings['INFO'].append((profile, check, msg))
+
+for profile_name, profile_paths in sorted(profile_paths_by_name.items()):
+    if len(profile_paths) > 1:
+        E(profile_name, 'A-duplicate',
+          f'duplicate user preset identity in: {profile_paths!r}')
 
 
 # ── Run checks ────────────────────────────────────────────────────────────────

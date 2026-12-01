@@ -1,7 +1,4 @@
 {
-    "close_fan_the_first_x_layers": [
-        "3"
-    ],
     "compatible_printers": [
         "Anycubic Kobra X 0.4 nozzle",
         "Anycubic Kobra X 0.6 nozzle",
@@ -10,17 +7,17 @@
     "fan_cooling_layer_time_HS": [
         "100"
     ],
+    "filament_cost": [
+        "29"
+    ],
+    "filament_density": [
+        "1.23"
+    ],
     "filament_deretraction_speed": [
-        "30"
+        "0"
     ],
     "filament_end_gcode": [
         "; filament end gcode "
-    ],
-    "filament_flow_ratio": [
-        "0.96"
-    ],
-    "filament_max_volumetric_speed": [
-        "13"
     ],
     "filament_retract_before_wipe": [
         "0%"
@@ -32,69 +29,51 @@
         "0"
     ],
     "filament_retract_when_changing_layer": [
-        "0"
+        "1"
+    ],
+    "filament_retraction_length": [
+        "0.3"
     ],
     "filament_retraction_minimum_travel": [
         "1"
     ],
     "filament_retraction_speed": [
-        "45"
+        "30"
     ],
     "filament_settings_id": [
-        "Deeplee PLA+ @AC KX"
+        "Sunlu PLA+ @AC KX"
     ],
-    "filament_timestamp": "2026-09-30 16:05:59",
+    "filament_timestamp": "2026-12-01 00:46:46",
     "filament_vendor": [
-        "Deeplee"
-    ],
-    "filament_wipe": [
-        "0"
+        "Sunlu"
     ],
     "filament_z_hop": [
         "0.4"
     ],
-    "filament_z_hop_types": [
-        "Slope Lift"
-    ],
     "from": "User",
-    "hot_plate_temp": [
-        "65"
-    ],
-    "hot_plate_temp_initial_layer": [
-        "65"
-    ],
     "inherits": "Anycubic PLA+ @Anycubic Kobra X 0.4 nozzle",
     "is_custom_defined": "0",
-    "name": "Deeplee PLA+ @AC KX",
+    "name": "Sunlu PLA+ @AC KX",
     "nozzle_temperature": [
-        "210"
+        "220"
     ],
     "nozzle_temperature_BRASS": [
-        "205"
+        "220"
     ],
     "nozzle_temperature_HS": [
-        "230"
+        "225"
     ],
-    "nozzle_temperature_initial_layer_BRASS": [
-        "210"
+    "nozzle_temperature_initial_layer": [
+        "220"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "235"
-    ],
-    "nozzle_temperature_range_high": [
-        "235"
-    ],
-    "nozzle_temperature_range_low": [
-        "210"
+        "230"
     ],
     "pressure_advance": [
-        "0.034"
+        "0.03"
     ],
-    "textured_plate_temp": [
-        "60"
+    "temperature_vitrification": [
+        "53"
     ],
-    "textured_plate_temp_initial_layer": [
-        "60"
-    ],
-    "version": "1.3.2503.03"
+    "version": "1.3.2602.11"
 }

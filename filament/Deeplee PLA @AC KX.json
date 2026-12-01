@@ -355,5 +355,8 @@
     "textured_plate_temp_initial_layer": [
         "60"
     ],
-    "version": "1.3.2503.03"
+    "version": "1.3.2503.03",
+    "type": "filament",
+    "setting_id": "Deeplee PLA @AC KX",
+    "instantiation": "true"
 }

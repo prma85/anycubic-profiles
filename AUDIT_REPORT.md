@@ -1,13 +1,19 @@
 # Full Filament Audit Report
 Generated: 2026-11-30
 
-Profiles checked: 193
+Profiles checked: 194
 
 ## ERROR (0)
 
 None.
 
-## WARN (24)
+## WARN (25)
+
+### A-format (1 issues)
+
+| Profile | Issue |
+|---------|-------|
+| Generic PLA @AC KX | banned key present: `filament_id` = 'GFPLA Silk' |
 
 ### D-hs (24 issues)
 
@@ -38,16 +44,86 @@ None.
 | Soleyin PLA UF @AC KS1 | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
 | Soleyin PLA UF @AC KS1 0.25mm | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
 
-## INFO (603)
+## INFO (749)
 
-### B-redundant (603 issues)
+### B-redundant (749 issues)
 
 | Profile | Issue |
 |---------|-------|
 | AzureFilm PETG @AC KS1 | key `filament_density` = ['1.27'] matches parent exactly (can remove) |
 | AzureFilm PETG @AC KS1 | key `textured_plate_temp` = ['75'] matches parent exactly (can remove) |
 | AzureFilm PETG @AC KX | key `textured_plate_temp` = ['75'] matches parent exactly (can remove) |
-| Bambu Lab PLA Basic @AC KX | key `nozzle_temperature_range_high` = ['230'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `activate_air_filtration` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `activate_chamber_temp_control` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `adaptive_pressure_advance_bridges` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `adaptive_pressure_advance_model` = ['0,0,0\n0,0,0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `adaptive_pressure_advance_overhangs` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `adaptive_pressure_advance` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `chamber_temperature` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `close_fan_the_first_x_layers` = ['1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `compatible_printers_condition` = '' matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `compatible_prints_condition` = '' matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `compatible_prints` = [] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `cool_plate_temp_initial_layer` = ['35'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `cool_plate_temp` = ['35'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `default_filament_colour` = [''] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `dont_slow_down_outer_wall` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `enable_overhang_bridge_fan` = ['1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `enable_pressure_advance` = ['1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `eng_plate_temp_initial_layer` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `eng_plate_temp` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `fan_cooling_layer_time_BRASS` = ['80'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `fan_cooling_layer_time_HS` = ['80'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `fan_min_speed_BRASS` = ['60'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `fan_min_speed_HS` = ['60'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_cooling_final_speed` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_cooling_initial_speed` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_cooling_moves` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_diameter` = ['1.75'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_is_support` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_loading_speed_start` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_loading_speed` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_long_retractions_when_cut` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_minimal_purge_on_wipe_tower` = ['15'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_multitool_ramming_flow` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_multitool_ramming_volume` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_multitool_ramming` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_notes` = [''] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_ramming_parameters` = ['120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retract_before_wipe` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retract_lift_above` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retract_lift_below` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retract_lift_enforce` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retract_restart_extra` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retract_when_changing_layer` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retraction_distances_when_cut` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_retraction_minimum_travel` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_shrink` = ['100%'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_shrinkage_compensation_z` = ['100%'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_soluble` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_stamping_distance` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_stamping_loading_speed` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_toolchange_delay` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_unloading_speed_start` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_unloading_speed` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `filament_wipe` = ['nil'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `full_fan_speed_layer` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `idle_temperature` = ['0'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `internal_bridge_fan_speed` = ['-1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `nozzle_temperature_BRASS` = ['220'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `nozzle_temperature_initial_layer_BRASS` = ['220'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `nozzle_temperature_range_low` = ['190'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `overhang_fan_speed` = ['100'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `pellet_flow_coefficient` = ['0.4157'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `reduce_fan_stop_start_freq` = ['1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `required_nozzle_HRC` = ['3'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `slow_down_for_layer_cooling` = ['1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `slow_down_min_speed` = ['20'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `supertack_plate_temp_initial_layer` = ['35'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `supertack_plate_temp` = ['35'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `support_material_interface_fan_speed` = ['-1'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `textured_cool_plate_temp_initial_layer` = ['40'] matches parent exactly (can remove) |
+| Bambu Lab PLA Basic @AC KX | key `textured_cool_plate_temp` = ['40'] matches parent exactly (can remove) |
 | Bambu PETG Basic @AC KS1 | key `filament_max_volumetric_speed` = ['12'] matches parent exactly (can remove) |
 | Bambu PLA Basic @AC KS1 | key `fan_max_speed_HS` = ['100'] matches parent exactly (can remove) |
 | Bambu PLA Basic @AC KS1 | key `fan_max_speed` = ['100'] matches parent exactly (can remove) |
@@ -103,6 +179,82 @@ None.
 | Creality PLA+ @AC KX | key `nozzle_temperature_initial_layer` = ['215'] matches parent exactly (can remove) |
 | Creality PLA+ @AC KX 0.25mm | key `cool_plate_temp_initial_layer` = ['35'] matches parent exactly (can remove) |
 | Creality PLA+ @AC KX 0.25mm | key `cool_plate_temp` = ['35'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `activate_air_filtration` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `activate_chamber_temp_control` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `adaptive_pressure_advance_bridges` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `adaptive_pressure_advance_model` = ['0,0,0\n0,0,0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `adaptive_pressure_advance_overhangs` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `adaptive_pressure_advance` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `additional_cooling_fan_speed` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `chamber_temperature` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `compatible_printers_condition` = '' matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `compatible_prints_condition` = '' matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `compatible_prints` = [] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `complete_print_exhaust_fan_speed` = ['80'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `cool_plate_temp_initial_layer` = ['35'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `cool_plate_temp` = ['35'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `default_filament_colour` = [''] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `dont_slow_down_outer_wall` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `during_print_exhaust_fan_speed` = ['60'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `enable_overhang_bridge_fan` = ['1'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `enable_pressure_advance` = ['1'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `eng_plate_temp_initial_layer` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `eng_plate_temp` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_cooling_layer_time_BRASS` = ['80'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_cooling_layer_time` = ['100'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_max_speed_BRASS` = ['90'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_max_speed_HS` = ['90'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_max_speed` = ['100'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_min_speed_BRASS` = ['60'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_min_speed_HS` = ['60'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `fan_min_speed` = ['80'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_cooling_final_speed` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_cooling_initial_speed` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_cooling_moves` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_cost` = ['20'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_density` = ['1.24'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_diameter` = ['1.75'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_is_support` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_loading_speed_start` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_loading_speed` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_long_retractions_when_cut` = ['nil'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_minimal_purge_on_wipe_tower` = ['15'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_multitool_ramming_flow` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_multitool_ramming_volume` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_multitool_ramming` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_notes` = [''] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_ramming_parameters` = ['120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_retract_lift_above` = ['nil'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_retract_lift_enforce` = ['nil'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_retraction_distances_when_cut` = ['nil'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_shrink` = ['100%'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_shrinkage_compensation_z` = ['100%'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_soluble` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_stamping_distance` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_stamping_loading_speed` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_start_gcode` = ['; filament start gcode'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_toolchange_delay` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_unloading_speed_start` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_unloading_speed` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `filament_wipe_distance` = ['2'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `full_fan_speed_layer` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `idle_temperature` = ['0'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `internal_bridge_fan_speed` = ['-1'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `nozzle_temperature_initial_layer` = ['215'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `nozzle_temperature_range_low` = ['190'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `overhang_fan_speed` = ['100'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `overhang_fan_threshold` = ['50%'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `pellet_flow_coefficient` = ['0.4157'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `reduce_fan_stop_start_freq` = ['1'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `required_nozzle_HRC` = ['3'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `slow_down_for_layer_cooling` = ['1'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `slow_down_min_speed` = ['20'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `supertack_plate_temp_initial_layer` = ['35'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `supertack_plate_temp` = ['35'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `support_material_interface_fan_speed` = ['-1'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `temperature_vitrification` = ['60'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `textured_cool_plate_temp_initial_layer` = ['40'] matches parent exactly (can remove) |
+| Deeplee PLA+ @AC KX | key `textured_cool_plate_temp` = ['40'] matches parent exactly (can remove) |
 | Deeplee PLA+ @AC KX | key `textured_plate_temp_initial_layer` = ['60'] matches parent exactly (can remove) |
 | Deeplee PLA+ @AC KX | key `textured_plate_temp` = ['60'] matches parent exactly (can remove) |
 | Duramic PLA+ @AC KS1 | key `textured_plate_temp_initial_layer` = ['55'] matches parent exactly (can remove) |

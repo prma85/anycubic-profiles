@@ -28,6 +28,8 @@ Multi-nozzle profile (covers 0.4mm + 0.6mm + 0.8mm): `[Brand] [Material] [Extra]
 0.25mm child profile: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
 Keep the material token once. Example: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`.
 Brand/material names and identities are case-sensitive; the filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match exactly.
+Keep `@AC KS1/KX` in the internal identity. The slicer may display only the product alias before `@`, as it does for system profiles.
+Do not store duplicate selectable profiles under `filament/base/`.
 
 Examples:
 - Creality PLA+ @AC KS1

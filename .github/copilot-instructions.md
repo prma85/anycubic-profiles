@@ -53,6 +53,8 @@ Do not mix responsibilities between layers.
 - **Brand/material names MUST start with uppercase** (ESun not eSun, IBoss not iBOSS)
 - KS1 and KX are separate — never merge into one file
 - File stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match with case-sensitive exactness
+- Keep `@AC KS1/KX` in the internal identity even when the slicer UI displays the product alias without the target suffix
+- Do not keep duplicate full profiles under `filament/base/`; one selectable user identity must map to one JSON file
 
 ### Process
 - Base (0.4mm cross-printer): `[name] @ AC Base`
