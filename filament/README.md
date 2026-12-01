@@ -24,12 +24,14 @@ This inheritance model was tested and confirmed to load correctly in the slicer 
 
 ## Naming Convention
 
-Multi-nozzle profile (covers 0.4mm + 0.6mm + 0.8mm): `[Material] @AC [Printer]`
-0.25mm child profile: `[Material] @AC [Printer] 0.25mm`
+Multi-nozzle profile (covers 0.4mm + 0.6mm + 0.8mm): `[Brand] [Material] [Extra] @AC [Printer]`
+0.25mm child profile: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
+Keep the material token once. Example: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`.
+Brand/material names and identities are case-sensitive; the filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match exactly.
 
 Examples:
-- Creality PLA @AC KS1
-- Creality PLA @AC KS1 0.25mm
+- Creality PLA+ @AC KS1
+- Creality PLA+ @AC KS1 0.25mm
 - Creality PLA @AC KX
 - Creality PLA @AC KX 0.25mm
 

@@ -8,10 +8,10 @@
         "Anycubic Kobra S1 0.8 nozzle - Improved"
     ],
     "cool_plate_temp": [
-        "55"
+        "50"
     ],
     "cool_plate_temp_initial_layer": [
-        "60"
+        "50"
     ],
     "fan_max_speed": [
         "0"

@@ -226,9 +226,6 @@
     "filament_toolchange_delay": [
         "0"
     ],
-    "filament_type": [
-        "PLA"
-    ],
     "filament_unloading_speed": [
         "90"
     ],
@@ -290,7 +287,7 @@
         "225"
     ],
     "nozzle_temperature_range_high": [
-        "240"
+        "230"
     ],
     "nozzle_temperature_range_low": [
         "190"

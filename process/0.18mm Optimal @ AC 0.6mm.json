@@ -9,6 +9,7 @@
         "Anycubic Kobra X 0.6 nozzle"
     ],
     "default_acceleration": "6500",
+    "support_bottom_z_distance": "0.18",
     "from": "User",
     "gap_infill_speed": "300",
     "infill_combination": "1",

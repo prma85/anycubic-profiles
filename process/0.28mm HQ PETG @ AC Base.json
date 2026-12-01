@@ -9,7 +9,7 @@
         "Anycubic Kobra S1 0.4 nozzle - Improved",
         "Anycubic Kobra X 0.4 nozzle"
     ],
-    "default_acceleration": "6000",
+    "default_acceleration": "4000",
     "default_jerk": "6",
     "elefant_foot_compensation": "0.125",
     "enable_support": "1",

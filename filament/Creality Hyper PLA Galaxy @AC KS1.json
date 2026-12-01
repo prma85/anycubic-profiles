@@ -88,6 +88,9 @@
     "textured_plate_temp_initial_layer": [
         "55"
     ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
     "filament_settings_id": [
         "Creality Hyper PLA Galaxy @AC KS1"
     ],

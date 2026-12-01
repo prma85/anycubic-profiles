@@ -62,6 +62,9 @@
     "nozzle_temperature_initial_layer_HS": [
         "255"
     ],
+    "nozzle_temperature_range_high": [
+        "255"
+    ],
     "overhang_fan_threshold": [
         "10%"
     ],

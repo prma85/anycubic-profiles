@@ -6,23 +6,17 @@
         "Anycubic Kobra S1 0.25 nozzle",
         "Anycubic Kobra S1 0.25 nozzle - Improved"
     ],
+    "cool_plate_temp": [
+        "45"
+    ],
     "cool_plate_temp_initial_layer": [
         "45"
     ],
-    "fan_max_speed": [
-        "80"
-    ],
-    "fan_min_speed": [
-        "80"
-    ],
-    "filament_flow_ratio": [
-        "0.99"
+    "filament_cost": [
+        "36"
     ],
     "filament_max_volumetric_speed": [
         "3"
-    ],
-    "filament_retraction_length": [
-        "0.6"
     ],
     "hot_plate_temp": [
         "60"
@@ -46,19 +40,16 @@
         "215"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "220"
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "225"
     ],
     "pressure_advance": [
-        "0.040"
+        "0.0265"
     ],
     "temperature_vitrification": [
         "70"
-    ],
-    "textured_plate_temp": [
-        "55"
-    ],
-    "textured_plate_temp_initial_layer": [
-        "55"
     ],
     "filament_settings_id": [
         "Prusament Galaxy PLA @AC KS1 0.25mm"
@@ -70,8 +61,5 @@
     "inherits": "Anycubic PLA Galaxy @Anycubic Kobra S1 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "Prusament Galaxy PLA @AC KS1 0.25mm",
-    "version": "1.3.2602.11",
-    "filament_cost": [
-        "36"
-    ]
+    "version": "1.3.2602.11"
 }

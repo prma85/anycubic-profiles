@@ -10,6 +10,7 @@
     ],
     "default_acceleration": "6500",
     "enable_support": "1",
+    "support_bottom_z_distance": "0.16",
     "from": "User",
     "infill_combination": "1",
     "inherits": "0.16mm Standard @Anycubic Kobra S1 0.4 nozzle",

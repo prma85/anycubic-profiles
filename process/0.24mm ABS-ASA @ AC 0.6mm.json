@@ -2,7 +2,7 @@
     "bottom_shell_layers": "5",
     "bottom_shell_thickness": "1.0",
     "bottom_surface_pattern": "monotonicline",
-    "bridge_flow": "1.0",
+    "bridge_flow": "1.2",
     "bridge_speed": "20",
     "default_acceleration": "3500",
     "default_jerk": "6",

@@ -83,6 +83,9 @@
     "temperature_vitrification": [
         "45"
     ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
     "filament_settings_id": [
         "Polymaker PolyTerra PLA @AC KX 0.25mm"
     ],

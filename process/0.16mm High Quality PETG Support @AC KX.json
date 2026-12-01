@@ -1,8 +1,10 @@
 {
     "bottom_shell_thickness": "1",
-    "bridge_flow": "1.2",
+    "bridge_flow": "0.94",
     "bridge_speed": "10",
     "enable_support": "1",
+    "default_acceleration": "4000",
+    "smooth_coefficient": "30",
     "from": "User",
     "infill_wall_overlap": "20%",
     "inherits": "0.16mm High Quality @Anycubic Kobra X 0.4 nozzle",

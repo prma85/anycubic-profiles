@@ -2,7 +2,7 @@
     "align_infill_direction_to_model": "1",
     "bottom_shell_layers": "4",
     "bottom_shell_thickness": "0.8",
-    "bridge_flow": "1.4",
+    "bridge_flow": "1.2",
     "bridge_speed": "20",
     "enable_support": "1",
     "from": "User",

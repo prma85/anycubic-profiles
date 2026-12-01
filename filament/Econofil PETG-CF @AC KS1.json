@@ -23,6 +23,9 @@
     "filament_settings_id": [
         "Econofil PETG-CF @AC KS1"
     ],
+    "nozzle_temperature_range_high": [
+        "275"
+    ],
     "filament_timestamp": "2026-10-04 23:48:21",
     "filament_vendor": [
         "Econofil"

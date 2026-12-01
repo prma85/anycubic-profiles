@@ -14,14 +14,15 @@ Checks (by section):
 
 Outputs: AUDIT_REPORT.md with all findings grouped by severity.
 """
-import json, glob, os
+import datetime, json, glob, os
 
 SYS = 'C:/Users/pandrade/AppData/Roaming/AnycubicSlicerNext/system/Anycubic/filament'
 FILAMENT_DIR = 'filament'
 
 # ── Reference data ────────────────────────────────────────────────────────────
 BANNED_KEYS = {'type', 'setting_id', 'filament_id', 'instantiation',
-               'filament_type', 'bed_type', 'filament_load_time', 'filament_unload_time'}
+               'filament_type', 'bed_type', 'filament_load_time',
+               'filament_unload_time', 'filament_prime_volume'}
 
 TEMP_KEYS = ['nozzle_temperature', 'nozzle_temperature_initial_layer',
              'nozzle_temperature_BRASS', 'nozzle_temperature_initial_layer_BRASS',
@@ -104,13 +105,18 @@ for f in glob.glob(f'{SYS}/*.json'):
     sys_profiles[d.get('name','')] = d
 
 user_profiles = {}
-for f in sorted(glob.glob(f'{FILAMENT_DIR}/*.json')):
+audited_profiles = {}
+for f in sorted(glob.glob(f'{FILAMENT_DIR}/**/*.json', recursive=True)):
     with open(f, encoding='utf-8') as fp:
         try: d = json.load(fp)
         except Exception as e:
             continue
     name = d.get('name','')
-    user_profiles[name] = (f.replace('\\','/'), d)
+    profile = (f.replace('\\','/'), d)
+    user_profiles[name] = profile
+    relative_path = os.path.relpath(f, FILAMENT_DIR).replace('\\', '/')
+    if '/' not in relative_path:
+        audited_profiles[name] = profile
 
 def resolve(name, key, depth=0):
     if depth > 8: return None
@@ -130,7 +136,7 @@ def I(profile, check, msg): findings['INFO'].append((profile, check, msg))
 
 
 # ── Run checks ────────────────────────────────────────────────────────────────
-for name, (fpath, d) in sorted(user_profiles.items()):
+for name, (fpath, d) in sorted(audited_profiles.items()):
     inh = d.get('inherits','')
     compat = d.get('compatible_printers', [])
     is_kx  = '@AC KX'  in name
@@ -205,14 +211,14 @@ for name, (fpath, d) in sorted(user_profiles.items()):
 
     hs_delta = 10 if is_petg else 5
     try:
-        if base_t and brass_t and int(brass_t) != int(base_t):
+        if is_ks1 and base_t and brass_t and int(brass_t) != int(base_t):
             W(name, 'D-hs', f'BRASS={brass_t} != base={base_t} (expected equal)')
-        if init_t and init_br and int(init_br) != int(init_t):
+        if is_ks1 and init_t and init_br and int(init_br) != int(init_t):
             # Allow deliberate +5 first-layer warmup (e.g. Elegoo Rapid PETG KS1)
             delta = int(init_br) - int(init_t)
             if abs(delta) > 5:
                 W(name, 'D-hs', f'initial_layer_BRASS={init_br} vs initial_layer={init_t} (delta={delta:+d})')
-        if base_t and hs_t and int(hs_t) != int(base_t) + hs_delta:
+        if is_ks1 and base_t and hs_t and int(hs_t) != int(base_t) + hs_delta:
             actual_delta = int(hs_t) - int(base_t)
             W(name, 'D-hs', f'nozzle_temperature_HS={hs_t} vs base={base_t}: delta={actual_delta:+d}, expected +{hs_delta}')
         if init_hs and rng_hi and int(init_hs) > int(rng_hi):
@@ -309,8 +315,8 @@ for name, (fpath, d) in sorted(user_profiles.items()):
 
 
 # ── Write report ──────────────────────────────────────────────────────────────
-lines = ['# Full Filament Audit Report', f'Generated: 2026-05-25', '',
-         f'Profiles checked: {len(user_profiles)}', '']
+lines = ['# Full Filament Audit Report', f'Generated: {datetime.date.today().isoformat()}', '',
+         f'Profiles checked: {len(audited_profiles)}', '']
 
 for level in ('ERROR', 'WARN', 'INFO'):
     items = findings[level]
@@ -339,7 +345,7 @@ with open('AUDIT_REPORT.md', 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
 
 # Print summary to console
-print(f'Profiles checked: {len(user_profiles)}')
+print(f'Profiles checked: {len(audited_profiles)}')
 for level in ('ERROR', 'WARN', 'INFO'):
     print(f'  {level}: {len(findings[level])}')
 print()

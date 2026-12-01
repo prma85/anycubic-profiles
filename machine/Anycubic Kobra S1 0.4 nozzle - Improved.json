@@ -6,9 +6,10 @@
         "0.32"
     ],
     "name": "Anycubic Kobra S1 0.4 nozzle - Improved",
+    "nozzle_type": "hardened_steel",
     "printer_flush_multiplier": "0.9",
     "printer_settings_id": "Anycubic Kobra S1 0.4 nozzle - Improved",
-    "printer_timestamp": "2026-09-17 14:17:46",
+    "printer_timestamp": "2026-11-27 18:31:02",
     "retraction_speed": [
         "50"
     ],

@@ -8,6 +8,7 @@
         "Anycubic Kobra S1 0.25 nozzle - Improved",
         "Anycubic Kobra X 0.25 nozzle"
     ],
+    "default_acceleration": "4000",
     "from": "User",
     "infill_combination": "1",
     "inherits": "0.10mm Standard @Anycubic Kobra S1 0.25 nozzle",

@@ -1,4 +1,5 @@
 {
+    "bridge_flow": "1.2",
     "from": "User",
     "inherits": "0.20mm Standard @Anycubic Kobra X 0.4 nozzle",
     "initial_layer_infill_speed": "20",

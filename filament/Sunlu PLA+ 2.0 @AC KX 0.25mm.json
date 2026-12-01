@@ -83,6 +83,9 @@
     "temperature_vitrification": [
         "54"
     ],
+    "nozzle_temperature_range_high": [
+        "235"
+    ],
     "filament_settings_id": [
         "Sunlu PLA+ 2.0 @AC KX 0.25mm"
     ],

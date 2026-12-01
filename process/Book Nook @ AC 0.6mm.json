@@ -12,6 +12,7 @@
     ],
     "default_jerk": "0",
     "enable_support": "1",
+    "bridge_flow": "1.2",
     "from": "User",
     "gap_fill_target": "nowhere",
     "infill_jerk": "6",

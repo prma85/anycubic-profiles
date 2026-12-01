@@ -1,12 +1,14 @@
 {
-    "cool_plate_temp": [
-        "35"
-    ],
-    "cool_plate_temp_initial_layer": [
-        "35"
+    "compatible_printers": [
+        "Anycubic Kobra X 0.4 nozzle",
+        "Anycubic Kobra X 0.6 nozzle",
+        "Anycubic Kobra X 0.8 nozzle"
     ],
     "fan_cooling_layer_time_HS": [
         "100"
+    ],
+    "filament_cost": [
+        "29"
     ],
     "filament_density": [
         "1.23"
@@ -16,9 +18,6 @@
     ],
     "filament_end_gcode": [
         "; filament end gcode "
-    ],
-    "filament_flow_ratio": [
-        "0.931"
     ],
     "filament_max_volumetric_speed": [
         "16"
@@ -44,10 +43,24 @@
     "filament_retraction_speed": [
         "30"
     ],
+    "filament_settings_id": [
+        "Sunlu PLA+ @AC KX"
+    ],
+    "filament_timestamp": "2026-11-17 02:32:34",
+    "filament_vendor": [
+        "Sunlu"
+    ],
     "filament_z_hop": [
         "0.4"
     ],
+    "from": "User",
+    "inherits": "Anycubic PLA+ @Anycubic Kobra X 0.4 nozzle",
+    "is_custom_defined": "0",
+    "name": "Sunlu PLA+ @AC KX",
     "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_BRASS": [
         "220"
     ],
     "nozzle_temperature_HS": [
@@ -57,34 +70,13 @@
         "220"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "225"
+        "230"
     ],
     "pressure_advance": [
-        "0.029"
-    ],
-    "slow_down_layer_time_HS": [
-        "8"
+        "0.03"
     ],
     "temperature_vitrification": [
         "53"
     ],
-    "filament_settings_id": [
-        "Sunlu PLA+ @AC KX"
-    ],
-    "filament_vendor": [
-        "Sunlu"
-    ],
-    "filament_cost": [
-        "29"
-    ],
-    "from": "User",
-    "inherits": "Anycubic PLA+ @Anycubic Kobra X 0.4 nozzle",
-    "is_custom_defined": "0",
-    "name": "Sunlu PLA+ @AC KX",
-    "version": "1.3.2602.11",
-    "compatible_printers": [
-        "Anycubic Kobra X 0.4 nozzle",
-        "Anycubic Kobra X 0.6 nozzle",
-        "Anycubic Kobra X 0.8 nozzle"
-    ]
+    "version": "1.3.2602.11"
 }

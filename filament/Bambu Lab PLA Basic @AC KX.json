@@ -1,0 +1,85 @@
+{
+    "compatible_printers": [
+        "Anycubic Kobra X 0.4 nozzle",
+        "Anycubic Kobra X 0.6 nozzle",
+        "Anycubic Kobra X 0.8 nozzle"
+    ],
+    "enable_pressure_advance": [
+        "0"
+    ],
+    "fan_cooling_layer_time_HS": [
+        "100"
+    ],
+    "filament_cost": [
+        "36"
+    ],
+    "filament_deretraction_speed": [
+        "0"
+    ],
+    "filament_flow_ratio": [
+        "0.98"
+    ],
+    "filament_max_volumetric_speed": [
+        "22"
+    ],
+    "filament_retract_lift_below": [
+        "249"
+    ],
+    "filament_retract_restart_extra": [
+        "0"
+    ],
+    "filament_retract_when_changing_layer": [
+        "1"
+    ],
+    "filament_retraction_minimum_travel": [
+        "1"
+    ],
+    "filament_retraction_speed": [
+        "40"
+    ],
+    "filament_settings_id": [
+        "Bambu Lab PLA Basic @AC KX"
+    ],
+    "filament_timestamp": "2026-10-13 11:43:13",
+    "filament_vendor": [
+        "Bambu Lab"
+    ],
+    "filament_wipe": [
+        "1"
+    ],
+    "filament_wipe_distance": [
+        "1"
+    ],
+    "filament_z_hop": [
+        "0.4"
+    ],
+    "from": "User",
+    "inherits": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",
+    "is_custom_defined": "0",
+    "name": "Bambu Lab PLA Basic @AC KX",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_HS": [
+        "225"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer_HS": [
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
+    "pressure_advance": [
+        "0.035"
+    ],
+    "slow_down_layer_time_HS": [
+        "12"
+    ],
+    "temperature_vitrification": [
+        "55"
+    ],
+    "version": "1.3.2602.11"
+}

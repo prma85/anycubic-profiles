@@ -1,0 +1,26 @@
+{
+    "fan_max_speed_HS": [
+        "80"
+    ],
+    "fan_min_speed_HS": [
+        "50"
+    ],
+    "filament_settings_id": [
+        "Generic PLA Silk @AC KX"
+    ],
+    "filament_timestamp": "2026-11-03 22:34:10",
+    "from": "User",
+    "inherits": "Generic PLA @AC KX",
+    "is_custom_defined": "0",
+    "name": "Generic PLA Silk @AC KX",
+    "nozzle_temperature_HS": [
+        "235"
+    ],
+    "nozzle_temperature_initial_layer_HS": [
+        "235"
+    ],
+    "overhang_fan_threshold": [
+        "25%"
+    ],
+    "version": "1.3.2602.11"
+}

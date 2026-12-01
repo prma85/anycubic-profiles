@@ -98,28 +98,31 @@
         "65"
     ],
     "nozzle_temperature": [
-        "235"
+        "230"
     ],
     "nozzle_temperature_BRASS": [
-        "235"
+        "230"
     ],
     "nozzle_temperature_HS": [
-        "240"
+        "235"
     ],
     "nozzle_temperature_initial_layer": [
-        "240"
+        "235"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
-        "240"
+        "235"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "245"
+        "235"
     ],
     "textured_plate_temp": [
         "55"
     ],
     "textured_plate_temp_initial_layer": [
         "55"
+    ],
+    "nozzle_temperature_range_high": [
+        "235"
     ],
     "filament_settings_id": [
         "Improved PLA Translucent @AC KS1"

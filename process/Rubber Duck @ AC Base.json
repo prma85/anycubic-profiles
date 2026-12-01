@@ -1,6 +1,6 @@
 {
     "bridge_acceleration": "5000",
-    "bridge_flow": "0.9",
+    "bridge_flow": "1.2",
     "bridge_no_support": "1",
     "bridge_speed": "30",
     "compatible_printers": [

@@ -1,7 +1,7 @@
 {
     "bottom_shell_layers": "7",
     "bridge_acceleration": "5000",
-    "bridge_flow": "0.9",
+    "bridge_flow": "1.2",
     "bridge_no_support": "1",
     "compatible_printers": [
         "Anycubic Kobra S1 0.6 nozzle",

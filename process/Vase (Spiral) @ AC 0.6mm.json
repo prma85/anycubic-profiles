@@ -15,6 +15,7 @@
     "filename_format": "S1_{input_filename_base}_{filament_type[0]}_{print_time}.gcode",
     "filter_out_gap_fill": "0.7",
     "flush_into_infill": "1",
+    "bridge_flow": "1.2",
     "from": "User",
     "infill_jerk": "6",
     "inherits": "0.24mm Standard @Anycubic Kobra S1 0.6 nozzle",

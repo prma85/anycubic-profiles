@@ -93,10 +93,12 @@ Key rule: Standard PLA brands should inherit from `Improved PLA @AC KS1/KX` (not
 KX chain is identical but rooted in KX system parent and KX user multi-nozzle profile.
 
 ### Naming Convention
-Multi-nozzle profile: `[Brand] [Material] @AC [Printer]`
-0.25mm child: `[Brand] [Material] @AC [Printer] 0.25mm`
+Multi-nozzle profile: `[Brand] [Material] [Extra] @AC [Printer]`
+0.25mm child: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
 - Examples: `Elegoo PLA @AC KS1`, `Elegoo PLA @AC KS1 0.25mm`, `Bambu PLA Matte @AC KX`
+- Include the material token once: `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`
 - Brand/material names must start uppercase for slicer alphabetical sorting.
+- Filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match case-sensitively.
 - KX prefix (not KSX) for Kobra X profiles.
 
 ### Profile Format (Simplified Slicer-Compatible)

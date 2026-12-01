@@ -105,6 +105,9 @@
     "textured_plate_temp_initial_layer": [
         "55"
     ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
     "filament_settings_id": [
         "Overture PLA Pro @AC KS1 0.25mm"
     ],

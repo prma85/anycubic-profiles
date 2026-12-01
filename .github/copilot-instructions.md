@@ -46,11 +46,13 @@ Do not mix responsibilities between layers.
 ## Naming Rules
 
 ### Filament
-- Pattern: `[Brand] [Material] @AC [Printer]`
-- For 0.25mm: `[Brand] [Material] @AC [Printer] 0.25mm`
-- Examples: `Bambu PLA Matte @AC KX`, `Soleyin UF PLA @AC KS1`, `Bambu PLA Matte @AC KX 0.25mm`
+- Pattern: `[Brand] [Material] [Extra] @AC [Printer]`
+- For 0.25mm: `[Brand] [Material] [Extra] @AC [Printer] 0.25mm`
+- Omit duplicated material text; for example use `TecBears PETG Rapid`, not `TecBears PETG Rapid PETG`
+- Examples: `Bambu PLA Matte @AC KX`, `Soleyin PLA UF @AC KS1`, `Bambu PLA Matte @AC KX 0.25mm`
 - **Brand/material names MUST start with uppercase** (ESun not eSun, IBoss not iBOSS)
 - KS1 and KX are separate — never merge into one file
+- File stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match with case-sensitive exactness
 
 ### Process
 - Base (0.4mm cross-printer): `[name] @ AC Base`

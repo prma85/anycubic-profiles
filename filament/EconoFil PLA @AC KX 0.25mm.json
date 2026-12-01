@@ -64,6 +64,9 @@
     "temperature_vitrification": [
         "55"
     ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
     "filament_settings_id": [
         "EconoFil PLA @AC KX 0.25mm"
     ],

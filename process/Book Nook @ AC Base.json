@@ -15,6 +15,7 @@
     "detect_thin_wall": "1",
     "elefant_foot_compensation": "0.2",
     "enable_support": "1",
+    "bridge_flow": "1.2",
     "from": "User",
     "gap_fill_target": "nowhere",
     "infill_jerk": "6",

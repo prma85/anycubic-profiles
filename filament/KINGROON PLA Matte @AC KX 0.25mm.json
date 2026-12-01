@@ -2,20 +2,89 @@
     "compatible_printers": [
         "Anycubic Kobra X 0.25 nozzle"
     ],
-    "cool_plate_temp": [
-        "35"
-    ],
     "cool_plate_temp_initial_layer": [
-        "35"
+        "40"
     ],
-    "filament_flow_ratio": [
-        "0.98"
+    "fan_cooling_layer_time_BRASS": [
+        "100"
+    ],
+    "fan_cooling_layer_time_HS": [
+        "100"
+    ],
+    "fan_max_speed_BRASS": [
+        "100"
+    ],
+    "fan_max_speed_HS": [
+        "100"
+    ],
+    "fan_min_speed": [
+        "100"
+    ],
+    "fan_min_speed_BRASS": [
+        "100"
+    ],
+    "fan_min_speed_HS": [
+        "100"
+    ],
+    "fan_p2_after_x_layers": [
+        "0"
+    ],
+    "fan_p2_before_x_layers": [
+        "0"
+    ],
+    "fan_p2_speed_before_x_layers": [
+        "0"
+    ],
+    "fan_p3_speed": [
+        "0"
+    ],
+    "fan_p4_speed": [
+        "0"
+    ],
+    "fan_speed_after_x_layers": [
+        "100"
+    ],
+    "fan_speed_before_x_layers": [
+        "0"
+    ],
+    "filament_adhesiveness_category": [
+        "0"
+    ],
+    "filament_change_length": [
+        "10"
+    ],
+    "filament_cost": [
+        "0"
+    ],
+    "filament_density": [
+        "1.31"
+    ],
+    "filament_deretraction_speed": [
+        "nil"
+    ],
+    "filament_flush_temp": [
+        "nil"
+    ],
+    "filament_flush_volumetric_speed": [
+        "nil"
     ],
     "filament_max_volumetric_speed": [
-        "3.0"
+        "3"
+    ],
+    "filament_ramming_volumetric_speed": [
+        "-1"
     ],
     "filament_retraction_length": [
         "0.8"
+    ],
+    "filament_retraction_speed": [
+        "nil"
+    ],
+    "hot_plate_temp": [
+        "65"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "65"
     ],
     "nozzle_temperature": [
         "225"
@@ -35,14 +104,23 @@
     "nozzle_temperature_initial_layer_HS": [
         "225"
     ],
-    "pressure_advance": [
-        "0.053"
+    "nozzle_temperature_range_high": [
+        "225"
     ],
-    "fan_max_speed": [
-        "80"
+    "nozzle_temperature_range_low": [
+        "200"
     ],
-    "fan_min_speed": [
-        "80"
+    "slow_down_layer_time": [
+        "8"
+    ],
+    "slow_down_layer_time_BRASS": [
+        "8"
+    ],
+    "slow_down_layer_time_HS": [
+        "8"
+    ],
+    "temperature_vitrification": [
+        "55"
     ],
     "filament_settings_id": [
         "KINGROON PLA Matte @AC KX 0.25mm"
@@ -51,7 +129,7 @@
         "KINGROON"
     ],
     "from": "User",
-    "inherits": "KINGROON PLA Matte @Anycubic Kobra S1 0.4 nozzle",
+    "inherits": "Anycubic PLA Matte @Anycubic Kobra X 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "KINGROON PLA Matte @AC KX 0.25mm",
     "version": "1.3.2602.11"

@@ -47,25 +47,25 @@
         "100"
     ],
     "nozzle_temperature": [
-        "240"
+        "230"
     ],
     "nozzle_temperature_BRASS": [
-        "240"
+        "230"
     ],
     "nozzle_temperature_HS": [
-        "245"
+        "235"
     ],
     "nozzle_temperature_initial_layer": [
-        "245"
+        "230"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
-        "245"
+        "230"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "250"
+        "235"
     ],
     "nozzle_temperature_range_high": [
-        "250"
+        "235"
     ],
     "nozzle_temperature_range_low": [
         "230"

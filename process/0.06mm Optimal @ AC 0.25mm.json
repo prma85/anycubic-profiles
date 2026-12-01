@@ -8,7 +8,8 @@
         "Anycubic Kobra S1 0.25 nozzle - Improved",
         "Anycubic Kobra X 0.25 nozzle"
     ],
-    "default_acceleration": "6000",
+    "default_acceleration": "6500",
+    "support_bottom_z_distance": "0.06",
     "from": "User",
     "gap_infill_speed": "350",
     "infill_combination": "1",

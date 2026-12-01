@@ -101,6 +101,9 @@
     "temperature_vitrification": [
         "75"
     ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
     "filament_settings_id": [
         "Overture Matte and Rock PLA @AC KX 0.25mm"
     ],

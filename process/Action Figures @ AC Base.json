@@ -16,6 +16,7 @@
     "enable_support": "1",
     "filename_format": "S1_{input_filename_base}_{filament_type[0]}_{print_time}.gcode",
     "filter_out_gap_fill": "0.7",
+    "bridge_flow": "1.2",
     "from": "User",
     "gap_fill_target": "everywhere",
     "infill_combination": "1",

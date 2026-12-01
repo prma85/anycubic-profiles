@@ -15,12 +15,6 @@
     "during_print_exhaust_fan_speed": [
         "70"
     ],
-    "fan_max_speed": [
-        "80"
-    ],
-    "fan_min_speed": [
-        "80"
-    ],
     "filament_cooling_final_speed": [
         "3.4"
     ],
@@ -30,11 +24,11 @@
     "filament_cooling_moves": [
         "4"
     ],
+    "filament_cost": [
+        "28"
+    ],
     "filament_density": [
         "1.21"
-    ],
-    "filament_flow_ratio": [
-        "1.05"
     ],
     "filament_loading_speed": [
         "28"
@@ -45,9 +39,6 @@
     "filament_max_volumetric_speed": [
         "3"
     ],
-    "filament_retraction_length": [
-        "0.6"
-    ],
     "filament_unloading_speed": [
         "90"
     ],
@@ -55,31 +46,31 @@
         "100"
     ],
     "nozzle_temperature": [
-        "235"
+        "225"
     ],
     "nozzle_temperature_BRASS": [
-        "235"
+        "225"
     ],
     "nozzle_temperature_HS": [
-        "240"
+        "230"
     ],
     "nozzle_temperature_initial_layer": [
-        "240"
+        "225"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
-        "240"
+        "225"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "245"
+        "230"
     ],
     "nozzle_temperature_range_high": [
-        "245"
+        "230"
     ],
     "nozzle_temperature_range_low": [
         "230"
     ],
     "pressure_advance": [
-        "0.030"
+        "0.02"
     ],
     "slow_down_for_layer_cooling": [
         "0"
@@ -100,8 +91,5 @@
     "inherits": "Anycubic PLA-CF @Anycubic Kobra S1 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "ESun PLA-CF @AC KS1 0.25mm",
-    "version": "1.3.2602.11",
-    "filament_cost": [
-        "28"
-    ]
+    "version": "1.3.2602.11"
 }

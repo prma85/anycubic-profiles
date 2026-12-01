@@ -3,7 +3,7 @@
     "bottom_shell_thickness": "0.8",
     "bottom_solid_infill_flow_ratio": "1.03",
     "bottom_surface_pattern": "monotonicline",
-    "bridge_flow": "0.94",
+    "bridge_flow": "1.2",
     "brim_object_gap": "0.2",
     "compatible_printers": [
         "Anycubic Kobra S1 0.6 nozzle",

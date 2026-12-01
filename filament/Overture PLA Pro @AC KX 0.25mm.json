@@ -74,6 +74,9 @@
     "temperature_vitrification": [
         "70"
     ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
     "filament_settings_id": [
         "Overture PLA Pro @AC KX 0.25mm"
     ],

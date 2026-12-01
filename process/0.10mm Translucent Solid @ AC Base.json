@@ -2,7 +2,7 @@
     "bottom_shell_layers": "0",
     "bottom_shell_thickness": "1",
     "bottom_surface_pattern": "alignedrectilinear",
-    "bridge_flow": "0.94",
+    "bridge_flow": "1.2",
     "bridge_no_support": "1",
     "bridge_speed": "30",
     "default_acceleration": "500",

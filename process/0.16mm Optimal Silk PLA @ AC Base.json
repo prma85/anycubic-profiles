@@ -13,6 +13,7 @@
     ],
     "default_acceleration": "6500",
     "filename_format": "S1_{input_filename_base}_{filament_type[0]}_{print_time}.gcode",
+    "support_bottom_z_distance": "0.16",
     "from": "User",
     "gap_fill_target": "nowhere",
     "infill_wall_overlap": "20%",

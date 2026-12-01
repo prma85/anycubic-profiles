@@ -16,6 +16,7 @@
     "filename_format": "S1_{input_filename_base}_{filament_type[0]}_{print_time}.gcode",
     "filter_out_gap_fill": "0.7",
     "flush_into_infill": "1",
+    "bridge_flow": "1.2",
     "from": "User",
     "gap_infill_speed": "50",
     "infill_jerk": "6",

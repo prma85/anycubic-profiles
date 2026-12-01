@@ -71,6 +71,9 @@
     "textured_plate_temp_initial_layer": [
         "60"
     ],
+    "nozzle_temperature_range_high": [
+        "225"
+    ],
     "filament_settings_id": [
         "Eleego PLA Metal @AC KX 0.25mm"
     ],

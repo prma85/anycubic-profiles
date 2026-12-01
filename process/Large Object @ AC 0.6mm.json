@@ -1,5 +1,5 @@
 {
-    "bridge_flow": "1.3",
+    "bridge_flow": "1.2",
     "bridge_speed": "25",
     "brim_object_gap": "0.15",
     "brim_type": "outer_only",

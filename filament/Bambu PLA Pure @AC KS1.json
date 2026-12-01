@@ -14,6 +14,9 @@
     "temperature_vitrification": [
         "55"
     ],
+    "nozzle_temperature_range_high": [
+        "230"
+    ],
     "filament_settings_id": [
         "Bambu PLA Pure @AC KS1"
     ],

@@ -13,7 +13,7 @@
         "100"
     ],
     "cool_plate_temp": [
-        "40"
+        "45"
     ],
     "cool_plate_temp_initial_layer": [
         "45"
@@ -30,23 +30,20 @@
     "fan_cooling_layer_time_HS": [
         "80"
     ],
-    "fan_max_speed": [
-        "80"
-    ],
     "fan_max_speed_BRASS": [
         "100"
     ],
-    "fan_max_speed_HS": [
-        "100"
-    ],
     "fan_min_speed": [
-        "80"
+        "60"
     ],
     "fan_min_speed_BRASS": [
         "60"
     ],
     "fan_min_speed_HS": [
         "60"
+    ],
+    "filament_cost": [
+        "29"
     ],
     "filament_density": [
         "1.23"
@@ -55,7 +52,7 @@
         "25"
     ],
     "filament_flow_ratio": [
-        "0.941"
+        "0.931"
     ],
     "filament_max_volumetric_speed": [
         "3"
@@ -75,11 +72,8 @@
     "full_fan_speed_layer": [
         "8"
     ],
-    "hot_plate_temp": [
-        "55"
-    ],
     "hot_plate_temp_initial_layer": [
-        "60"
+        "65"
     ],
     "nozzle_temperature": [
         "215"
@@ -97,19 +91,16 @@
         "215"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "220"
+        "225"
+    ],
+    "nozzle_temperature_range_high": [
+        "225"
     ],
     "pressure_advance": [
-        "0.044"
+        "0.029"
     ],
     "temperature_vitrification": [
         "53"
-    ],
-    "textured_plate_temp": [
-        "55"
-    ],
-    "textured_plate_temp_initial_layer": [
-        "55"
     ],
     "filament_settings_id": [
         "Sunlu PLA+ @AC KS1 0.25mm"
@@ -121,8 +112,5 @@
     "inherits": "Anycubic PLA+ @Anycubic Kobra S1 0.4 nozzle",
     "is_custom_defined": "0",
     "name": "Sunlu PLA+ @AC KS1 0.25mm",
-    "version": "1.3.2602.11",
-    "filament_cost": [
-        "29"
-    ]
+    "version": "1.3.2602.11"
 }
