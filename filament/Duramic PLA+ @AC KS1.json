@@ -245,16 +245,16 @@
         "205"
     ],
     "nozzle_temperature_BRASS": [
-        "220"
+        "205"
     ],
     "nozzle_temperature_HS": [
-        "220"
+        "210"
     ],
     "nozzle_temperature_initial_layer": [
         "215"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
-        "225"
+        "215"
     ],
     "nozzle_temperature_initial_layer_HS": [
         "220"

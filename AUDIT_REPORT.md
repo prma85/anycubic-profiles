@@ -7,7 +7,7 @@ Profiles checked: 193
 
 None.
 
-## WARN (199)
+## WARN (185)
 
 ### A-format (183 issues)
 
@@ -172,18 +172,18 @@ None.
 | Sunlu PETG @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | Sunlu PETG @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | Sunlu PETG @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Sunlu PLA+ 2.0 @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| Sunlu PLA+ 2.0 @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| Sunlu PLA+ 2.0 @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Sunlu PLA+ 2.0 @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| Sunlu PLA+ 2.0 @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| Sunlu PLA+ 2.0 @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
-| Sunlu PLA+ @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| Sunlu PLA+ @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| Sunlu PLA+ @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Sunlu PLA+ @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| Sunlu PLA+ @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| Sunlu PLA+ @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
+| Sunlu PLA + 2.0 @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| Sunlu PLA + 2.0 @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| Sunlu PLA + 2.0 @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| Sunlu PLA + 2.0 @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
+| Sunlu PLA + 2.0 @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
+| Sunlu PLA + 2.0 @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
+| Sunlu PLA + @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| Sunlu PLA + @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| Sunlu PLA + @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| Sunlu PLA + @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
+| Sunlu PLA + @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
+| Sunlu PLA + @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 | Sunlu TPU 95a @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | Sunlu TPU 95a @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | Sunlu TPU 95a @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
@@ -197,26 +197,12 @@ None.
 | UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
 | UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 
-### D-hs (16 issues)
+### C-coolplate (2 issues)
 
 | Profile | Issue |
 |---------|-------|
-| Bambu PLA Pure @AC KS1 | BRASS=210 != base=205 (expected equal) |
-| Bambu PLA Pure @AC KS1 | nozzle_temperature_HS=220 vs base=205: delta=+15, expected +5 |
-| Bambu PLA Silk @AC KS1 | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
-| Creality PETG CR @AC KS1 | nozzle_temperature_HS=250 vs base=245: delta=+5, expected +10 |
-| Duramic PLA+ @AC KS1 | BRASS=220 != base=205 (expected equal) |
-| Duramic PLA+ @AC KS1 | initial_layer_BRASS=225 vs initial_layer=215 (delta=+10) |
-| Duramic PLA+ @AC KS1 | nozzle_temperature_HS=220 vs base=205: delta=+15, expected +5 |
-| KINGROON PLA @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=215: delta=+0, expected +5 |
-| KINGROON PLA HS @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=215: delta=+0, expected +5 |
-| KINGROON PLA Matte @AC KS1 0.25mm | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
-| KINGROON PLA Silk @AC KS1 0.25mm | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
-| KINGROON PLA+ @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=215: delta=+0, expected +5 |
-| Soleyin PLA UF @AC KS1 | BRASS=215 != base=225 (expected equal) |
-| Soleyin PLA UF @AC KS1 | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
-| Soleyin PLA UF @AC KS1 0.25mm | BRASS=215 != base=225 (expected equal) |
-| Soleyin PLA UF @AC KS1 0.25mm | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
+| Sunlu PLA + @AC KX | cool_plate_temp='45', expected "40" |
+| Sunlu PLA + @AC KX | cool_plate_temp_initial_layer='40', expected "45" |
 
 ## INFO (0)
 

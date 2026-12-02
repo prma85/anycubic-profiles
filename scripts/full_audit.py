@@ -107,6 +107,7 @@ for f in glob.glob(f'{SYS}/*.json'):
 user_profiles = {}
 audited_profiles = {}
 profile_paths_by_name = {}
+loaded_profiles = []
 for f in sorted(glob.glob(f'{FILAMENT_DIR}/**/*.json', recursive=True)):
     with open(f, encoding='utf-8') as fp:
         try: d = json.load(fp)
@@ -114,6 +115,7 @@ for f in sorted(glob.glob(f'{FILAMENT_DIR}/**/*.json', recursive=True)):
             continue
     name = d.get('name','')
     profile = (f.replace('\\','/'), d)
+    loaded_profiles.append(profile)
     user_profiles[name] = profile
     profile_paths_by_name.setdefault(name, []).append(profile[0])
     relative_path = os.path.relpath(f, FILAMENT_DIR).replace('\\', '/')
@@ -141,6 +143,39 @@ for profile_name, profile_paths in sorted(profile_paths_by_name.items()):
         E(profile_name, 'A-duplicate',
           f'duplicate user preset identity in: {profile_paths!r}')
 
+# Validate identity for every user profile, including manufacturer/source files
+# under filament/base. A malformed source copy can make the slicer detach a
+# root preset into base on the next save.
+for fpath, d in sorted(loaded_profiles):
+    name = d.get('name','')
+    info_path = fpath.replace('.json', '.info')
+    info_sid = None
+    info_base_id = None
+    if not os.path.exists(info_path):
+        E(name, 'A-info', f'.info file missing for {fpath!r}')
+    else:
+        for line in open(info_path, encoding='utf-8'):
+            if line.strip().startswith('setting_id'):
+                info_sid = line.split('=',1)[1].strip()
+            if line.strip().startswith('base_id'):
+                info_base_id = line.split('=',1)[1].strip()
+        if info_sid != name:
+            E(name, 'A-info',
+              f'.info setting_id mismatch for {fpath!r}: {info_sid!r} != {name!r}')
+        if d.get('inherits') and not info_base_id:
+            E(name, 'A-info',
+              f'.info base_id is required for inherited profile {fpath!r}')
+
+    stem = os.path.splitext(os.path.basename(fpath))[0]
+    if stem != name:
+        E(name, 'A-identity',
+          f'name {name!r} != filename stem {stem!r} for {fpath!r}')
+
+    fsi = get(d, 'filament_settings_id')
+    if fsi and fsi != name:
+        E(name, 'A-identity',
+          f'filament_settings_id {fsi!r} != name {name!r} for {fpath!r}')
+
 
 # ── Run checks ────────────────────────────────────────────────────────────────
 for name, (fpath, d) in sorted(audited_profiles.items()):
@@ -162,29 +197,6 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
         if bk in d:
             W(name, 'A-format', f'banned key present: `{bk}` = {d[bk]!r}')
 
-    info_path = fpath.replace('.json', '.info')
-    if not os.path.exists(info_path):
-        E(name, 'A-info', '.info file missing')
-    else:
-        info_sid = None
-        info_base_id = None
-        for line in open(info_path, encoding='utf-8'):
-            if line.strip().startswith('setting_id'):
-                info_sid = line.split('=',1)[1].strip()
-            if line.strip().startswith('base_id'):
-                info_base_id = line.split('=',1)[1].strip()
-        if info_sid != name:
-            E(name, 'A-info', f'.info setting_id mismatch: {info_sid!r} != {name!r}')
-        if inh and not info_base_id:
-            E(name, 'A-info', '.info base_id is required for inherited profiles')
-
-    stem = os.path.splitext(os.path.basename(fpath))[0]
-    if stem != name:
-        E(name, 'A-identity', f'name {name!r} != filename stem {stem!r}')
-
-    fsi = get(d, 'filament_settings_id')
-    if fsi and fsi != name:
-        E(name, 'A-identity', f'filament_settings_id {fsi!r} != name {name!r}')
     if d.get('inherits') != '':
         E(name, 'A-system-shape',
           f'active profile inherits {d.get("inherits")!r}; expected flattened profile with inherits=""')

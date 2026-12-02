@@ -188,7 +188,7 @@
         "35"
     ],
     "filament_settings_id": [
-        "Sunlu PLA+ 2.0 @AC KS1 0.25mm"
+        "Sunlu PLA + 2.0 @AC KS1 0.25mm"
     ],
     "filament_shrink": [
         "100%"
@@ -253,7 +253,7 @@
     ],
     "inherits": "",
     "is_custom_defined": "0",
-    "name": "Sunlu PLA+ 2.0 @AC KS1 0.25mm",
+    "name": "Sunlu PLA + 2.0 @AC KS1 0.25mm",
     "nozzle_temperature": [
         "230"
     ],

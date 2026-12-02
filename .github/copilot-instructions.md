@@ -57,6 +57,7 @@ Do not mix responsibilities between layers.
 - File stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match with case-sensitive exactness
 - Keep `@AC KS1/KX` in the internal identity even when the slicer UI displays the product alias without the target suffix
 - Preserve the slicer-saved custom header shape: stable `filament_id`, `filament_type`, `filament_settings_id`, and `name`; omit `type`, JSON `setting_id`, and `instantiation` because the slicer removes them on save
+- Treat `+` as a variant token: when Anycubic Slicer Next saves a product as `PLA +` (with a space), preserve that exact slicer-generated identity in the filename, `name`, `filament_settings_id`, and `.info setting_id`
 - Active custom filament profiles must be fully materialized with `inherits=""` so the UI displays the alias before `@` and saves in place
 - KS1/KX/nozzle variants of the same vendor/product share one `filament_id`; different vendor/products use different IDs
 - Do not keep duplicate full profiles under `filament/base/`; one selectable user identity must map to one JSON file

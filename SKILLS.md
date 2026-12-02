@@ -97,6 +97,7 @@ Multi-nozzle profile: `[Brand] [Material] [Extra] @AC [Printer]`
 - Share one `filament_id` across KS1/KX/0.25mm variants of the same vendor/product, but never across different products.
 - Place the base material before variant descriptors: `Creality PLA Hyper Galaxy`, `Elegoo PETG Rapid`, `Prusament PETG Galaxy`.
 - Preserve established product-line names, such as `Polymaker PolyLite PLA`.
+- Treat `+` as a variant token. When the slicer saves an alias as `PLA +`, preserve that spacing across filename, `name`, `filament_settings_id`, and `.info setting_id`.
 - KX prefix (not KSX) for Kobra X profiles.
 
 ### Profile Format (Simplified Slicer-Compatible)

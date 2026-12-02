@@ -78,6 +78,7 @@ Current model (updated 2026-12-01):
 - Active user presets are fully materialized with `inherits=""`; use system/manufacturer profiles as derivation sources, then flatten the resolved result.
 - Multi-nozzle profiles cover 0.4mm/0.6mm/0.8mm. 0.25mm profiles are flattened separately with the standard −5°C temperature, MVS 3 cap, and −0.2mm retraction deltas.
 - Internal identities use `[Brand] [Material] [Extra] @AC [Printer]`. The slicer UI displays the alias before `@`, so custom labels are suffixless without merging KS1/KX calibrations.
+- When the slicer normalizes `+` as a separate variant token, preserve that exact alias (`PLA +`) in the filename, JSON identity, and `.info setting_id`.
 - Product identity is materialized through stable `filament_id`; all printer/nozzle variants of one product share it. Different products do not.
 - User JSON follows the slicer save format: keep `filament_id`, `filament_type`, `filament_settings_id`, `name`, and `version`; omit JSON `type`, `setting_id`, and `instantiation`.
 - Every profile has one paired `.info` with matching `setting_id`, an inherited `base_id`, and `sync_info=update`.

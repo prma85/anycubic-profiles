@@ -241,13 +241,13 @@
     "is_custom_defined": "0",
     "name": "Bambu PLA Pure @AC KS1",
     "nozzle_temperature": [
-        "205"
+        "210"
     ],
     "nozzle_temperature_BRASS": [
         "210"
     ],
     "nozzle_temperature_HS": [
-        "220"
+        "215"
     ],
     "nozzle_temperature_initial_layer": [
         "210"
@@ -256,7 +256,7 @@
         "210"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "220"
+        "215"
     ],
     "nozzle_temperature_range_high": [
         "230"
