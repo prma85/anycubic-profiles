@@ -40,12 +40,6 @@
     "complete_print_exhaust_fan_speed": [
         "70"
     ],
-    "cool_plate_temp": [
-        "35"
-    ],
-    "cool_plate_temp_initial_layer": [
-        "35"
-    ],
     "default_filament_colour": [
         ""
     ],
@@ -238,13 +232,19 @@
         "270"
     ],
     "nozzle_temperature_BRASS": [
-        "260"
+        "270"
+    ],
+    "nozzle_temperature_HS": [
+        "275"
     ],
     "nozzle_temperature_initial_layer": [
         "270"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
-        "260"
+        "270"
+    ],
+    "nozzle_temperature_initial_layer_HS": [
+        "275"
     ],
     "nozzle_temperature_range_high": [
         "280"

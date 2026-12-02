@@ -37,7 +37,7 @@
         "100"
     ],
     "cool_plate_temp": [
-        "35"
+        "40"
     ],
     "cool_plate_temp_initial_layer": [
         "45"
@@ -237,25 +237,25 @@
     "is_custom_defined": "0",
     "name": "Eleego PLA Metal @AC KS1 0.25mm",
     "nozzle_temperature": [
-        "200"
+        "205"
     ],
     "nozzle_temperature_BRASS": [
-        "200"
+        "205"
     ],
     "nozzle_temperature_HS": [
-        "205"
+        "210"
     ],
     "nozzle_temperature_initial_layer": [
-        "200"
-    ],
-    "nozzle_temperature_initial_layer_BRASS": [
-        "200"
-    ],
-    "nozzle_temperature_initial_layer_HS": [
         "205"
     ],
+    "nozzle_temperature_initial_layer_BRASS": [
+        "205"
+    ],
+    "nozzle_temperature_initial_layer_HS": [
+        "215"
+    ],
     "nozzle_temperature_range_high": [
-        "225"
+        "230"
     ],
     "nozzle_temperature_range_high_HS": [
         "240"

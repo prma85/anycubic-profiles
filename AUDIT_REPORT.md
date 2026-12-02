@@ -1,13 +1,13 @@
 # Full Filament Audit Report
 Generated: 2026-12-01
 
-Profiles checked: 194
+Profiles checked: 193
 
 ## ERROR (0)
 
 None.
 
-## WARN (207)
+## WARN (199)
 
 ### A-format (183 issues)
 
@@ -197,12 +197,10 @@ None.
 | UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
 | UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 
-### D-hs (24 issues)
+### D-hs (16 issues)
 
 | Profile | Issue |
 |---------|-------|
-| Bambu ABS @AC KS1 | BRASS=260 != base=270 (expected equal) |
-| Bambu ABS @AC KS1 | initial_layer_BRASS=260 vs initial_layer=270 (delta=-10) |
 | Bambu PLA Pure @AC KS1 | BRASS=210 != base=205 (expected equal) |
 | Bambu PLA Pure @AC KS1 | nozzle_temperature_HS=220 vs base=205: delta=+15, expected +5 |
 | Bambu PLA Silk @AC KS1 | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
@@ -210,13 +208,6 @@ None.
 | Duramic PLA+ @AC KS1 | BRASS=220 != base=205 (expected equal) |
 | Duramic PLA+ @AC KS1 | initial_layer_BRASS=225 vs initial_layer=215 (delta=+10) |
 | Duramic PLA+ @AC KS1 | nozzle_temperature_HS=220 vs base=205: delta=+15, expected +5 |
-| Econofil PETG-CF @AC KS1 | nozzle_temperature_HS=260 vs base=275: delta=-15, expected +10 |
-| Improved PLA+ @AC KS1 | BRASS=220 != base=210 (expected equal) |
-| Improved PLA+ @AC KS1 | initial_layer_BRASS=230 vs initial_layer=215 (delta=+15) |
-| Improved PLA+ @AC KS1 | nozzle_temperature_HS=220 vs base=210: delta=+10, expected +5 |
-| Improved PLA+ @AC KS1 0.25mm | BRASS=215 != base=205 (expected equal) |
-| Improved PLA+ @AC KS1 0.25mm | initial_layer_BRASS=225 vs initial_layer=210 (delta=+15) |
-| Improved PLA+ @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=205: delta=+10, expected +5 |
 | KINGROON PLA @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=215: delta=+0, expected +5 |
 | KINGROON PLA HS @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=215: delta=+0, expected +5 |
 | KINGROON PLA Matte @AC KS1 0.25mm | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
@@ -224,7 +215,8 @@ None.
 | KINGROON PLA+ @AC KS1 0.25mm | nozzle_temperature_HS=215 vs base=215: delta=+0, expected +5 |
 | Soleyin PLA UF @AC KS1 | BRASS=215 != base=225 (expected equal) |
 | Soleyin PLA UF @AC KS1 | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
-| Soleyin PLA UF @AC KS1 0.25mm | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| Soleyin PLA UF @AC KS1 0.25mm | BRASS=215 != base=225 (expected equal) |
+| Soleyin PLA UF @AC KS1 0.25mm | nozzle_temperature_HS=225 vs base=225: delta=+0, expected +5 |
 
 ## INFO (0)
 

@@ -36,10 +36,10 @@
         "80"
     ],
     "cool_plate_temp": [
-        "35"
+        "40"
     ],
     "cool_plate_temp_initial_layer": [
-        "35"
+        "45"
     ],
     "default_filament_colour": [
         ""
@@ -251,19 +251,19 @@
     "is_custom_defined": "0",
     "name": "JustMaker PLA Silk @AC KX 0.25mm",
     "nozzle_temperature": [
-        "205"
+        "210"
     ],
     "nozzle_temperature_BRASS": [
         "230"
     ],
     "nozzle_temperature_HS": [
-        "210"
+        "215"
     ],
     "nozzle_temperature_initial_layer": [
-        "205"
+        "210"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "210"
+        "215"
     ],
     "nozzle_temperature_range_high": [
         "230"

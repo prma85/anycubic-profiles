@@ -44,8 +44,8 @@ Examples:
 ## Inventory Snapshot
 
 Profile counts currently present:
-- Multi-nozzle (0.4/0.6/0.8mm): 104
-- 0.25mm: 90
+- Multi-nozzle (0.4/0.6/0.8mm): 133
+- 0.25mm: 60
 
 ## Key Rules
 
@@ -66,15 +66,17 @@ Research finding: nozzle diameter does not require changes to temperature, MVS, 
 
 ### 0.25mm deltas (vs the derived multi-nozzle baseline)
 
+**Corrected 2026-12-01:** validated directly against Anycubic's own system profiles (`Anycubic PLA/PETG @Anycubic Kobra S1/X 0.4 vs 0.25 nozzle`). The manufacturer applies **zero** nozzle-temperature delta for PLA and PETG at 0.25mm — only MVS and flow ratio change. The previous "−5°C" entry below was a supposition, not something derived from system data, and has been retired; all PLA/PETG 0.25mm profiles were resynced to their multi-nozzle parent's temperatures exactly.
+
 | Parameter | 0.25mm |
 |-----------|--------|
-| Nozzle Temp (all keys) | −5°C |
+| Nozzle Temp (all keys) | **0°C (unchanged — matches multi-nozzle parent exactly)** |
 | Max Volumetric Speed | cap 3 mm³/s |
 | Retraction Length | −0.2mm |
 | Flow Ratio | inherit (no change) |
 | Pressure Advance | inherit (no change) |
 
-Temperature delta shifts all of: `nozzle_temperature`, `nozzle_temperature_initial_layer`, `nozzle_temperature_HS`, `nozzle_temperature_initial_layer_HS`, `nozzle_temperature_range_high`, `nozzle_temperature_BRASS`, `nozzle_temperature_initial_layer_BRASS` — **never** change `nozzle_temperature_range_low`.
+Applies to: `nozzle_temperature`, `nozzle_temperature_initial_layer`, `nozzle_temperature_HS`, `nozzle_temperature_initial_layer_HS`, `nozzle_temperature_range_high`, `nozzle_temperature_BRASS`, `nozzle_temperature_initial_layer_BRASS` — all copied verbatim from the parent; `nozzle_temperature_range_low` is likewise left as the parent's value. This rule covers plain PLA and PETG only — PLA-CF (e.g. ESun PLA-CF) has its own documented temperature exception and no manufacturer 0.25mm data to validate a delta against, so it is excluded from this rule and left at its existing calibration. ABS/ASA have no 0.25mm variant in this repo.
 
 ### 0.6mm and 0.8mm
 
@@ -123,7 +125,7 @@ EconoFil is the calibrated reference for economic-tier PLA. Values below are the
 - `filament_flow_ratio`: 0.99, `pressure_advance`: 0.025, `filament_max_volumetric_speed`: 12
 - Retraction: length 1.2, speed 45, deretraction 30, z_hop_types "Slope Lift" (HS strings more; needs more aggressive retraction)
 
-**Bed temps** (both printers): textured 65/70, hot 60-65/65, cool 45/45
+**Bed temps** (both printers): textured 65/70, hot 60-65/65, cool 40/45
 
 ### Improved PLA+ nozzle temperatures (KS1 calibrated, raised to KS1 high-speed spec)
 
@@ -140,7 +142,7 @@ Improved profiles act as the parent overlay for third-party filament of each mat
 
 | Family | Textured (body/init) | Smooth PEI (body/init) | Cool plate (body/init) |
 |---|---|---|---|
-| PLA / PLA+ / PLA Silk Dual / PLA Translucent | 65 / 70 | 65 / 65 | 45 / 45 |
+| PLA / PLA+ / PLA Silk Dual / PLA Translucent | 65 / 70 | 65 / 65 | 40 / 45 |
 | PETG / PETG HS / PETG Translucent | (inherit 75) | (inherit 75) | 55 / 60 |
 
 **PLA rationale**: textured init +5°C above body for reliable first-layer bond (validated against EconoFil calibration where 65°C init detached, 70°C held).
@@ -211,16 +213,16 @@ These are validated against the Bambu A1 profile source and community OrcaSlicer
 
 ## Cool Plate (Smooth PEI) Temperature Rules
 
-The cool plate requires explicit temperature overrides — system parent values are often wrong.
+**Corrected 2026-12-01:** the previous 50/50 PETG and 35/40 PLA values below were wrong — this table now reflects the validated values, applied uniformly across both KS1 and KX.
 
 | Material  | cool_plate_temp | cool_plate_temp_initial_layer | Notes |
 |-----------|-----------------|-------------------------------|-------|
-| PLA/PLA+  | (inherit 35)    | **40**                        | Must override initial layer to 40 |
-| PETG      | **50**          | **50**                        | Both fields must be explicitly 50. Never use bare PEI — glue stick mandatory as release agent |
+| PLA/PLA+  | **40**          | **45**                        | Both fields explicit, same on KS1 and KX |
+| PETG      | **55**          | **60**                        | Both fields explicit, same on KS1 and KX. Never use bare PEI — glue stick mandatory as release agent |
 | TPU       | 30              | 30                            | Light adhesion for flexible parts |
-| ABS/ASA   | (not applicable — use hot plate / textured plate) | | |
+| ABS/ASA   | not set — keys omitted entirely | | ABS/ASA print on the hot/textured plate; `cool_plate_temp` and `cool_plate_temp_initial_layer` must not be present |
 
-**PETG cool plate warning:** PETG bonds chemically to smooth PEI. At 70°C+ the bond becomes permanent and will tear the surface on removal. 50°C + glue stick is the safe combination.
+**PETG cool plate warning:** PETG bonds chemically to smooth PEI. At 70°C+ the bond becomes permanent and will tear the surface on removal. 55/60°C + glue stick is the safe combination.
 
 ## Reference MVS Table (0.4mm nozzle)
 
@@ -279,7 +281,7 @@ Cooling fan freezes the extruded bead before it can fully flatten and fuse with 
 KX runs ~8°C cooler than KS1 to prevent heat-creep in the multi-channel ACE toolhead at slow print speeds.
 
 ### Nozzle size and translucent variants
-Translucent profiles use the same temperature and MVS values for 0.4mm, 0.6mm, and 0.8mm nozzles. The standalone 0.25mm profile applies the standard deltas (−5°C, MVS cap 3 mm³/s, −0.2mm retraction).
+Translucent profiles use the same temperature and MVS values for 0.4mm, 0.6mm, and 0.8mm nozzles. The standalone 0.25mm profile applies the standard deltas (0°C/copy parent, MVS cap 3 mm³/s, −0.2mm retraction).
 
 ### Brand profiles
 All brand PETG translucent profiles (Prusament, ESun, Sovol, IEMAI) are derived from `Improved PETG Translucent @AC KS1/KX 0.4mm` and flattened. Brands with their own calibrated temps (Sovol 235°C, IEMAI 250°C) retain those values in the standalone profile.
@@ -305,7 +307,7 @@ As of 2026-12-01 active profiles use the format actually produced by Anycubic Sl
 
 1. Select the correct source-of-truth profile and resolve its effective values.
 2. Apply KS1/KX hardware deltas and preserve calibrated flow, PA, cooling, and temperature behavior.
-3. For 0.25mm, apply −5°C temperature, MVS cap 3 mm³/s, and −0.2mm retraction to a standalone flattened profile.
+3. For 0.25mm, keep nozzle temperature equal to the parent (0°C delta for PLA/PETG), cap MVS at 3 mm³/s, and apply −0.2mm retraction, in a standalone flattened profile.
 4. Keep `inherits=""` in every active custom filament profile.
 5. Validate JSON, identities, product IDs, `.info setting_id/base_id`, and compatibility.
 6. Restart the slicer and inspect the log for `user/651589` load errors.

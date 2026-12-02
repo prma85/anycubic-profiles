@@ -130,15 +130,17 @@ Research finding: nozzle diameter does not require changes to temperature, MVS, 
 
 ### 0.25mm deltas (vs the multi-nozzle parent profile)
 
+**Corrected 2026-12-01:** checked directly against Anycubic's system profiles (0.4 vs 0.25 nozzle, PLA/PETG, both printers) — the real delta is 0°C, not −5°C. The −5°C value was an unverified supposition; all PLA/PETG 0.25mm profiles were resynced to their parent's exact temperatures.
+
 | Parameter | 0.25mm |
 |-----------|--------|
-| Nozzle Temp (all keys) | −5°C |
+| Nozzle Temp (all keys) | **0°C (copy parent exactly)** |
 | Max Volumetric Speed | cap 3 mm³/s |
 | Retraction Length | −0.2mm |
 | Flow Ratio | inherit (no change) |
 | Pressure Advance | inherit (no change) |
 
-Temperature delta shifts ALL of: `nozzle_temperature`, `nozzle_temperature_initial_layer`, `nozzle_temperature_HS`, `nozzle_temperature_initial_layer_HS`, `nozzle_temperature_range_high`, `nozzle_temperature_BRASS`, `nozzle_temperature_initial_layer_BRASS` — **never** `nozzle_temperature_range_low`.
+Applies to: `nozzle_temperature`, `nozzle_temperature_initial_layer`, `nozzle_temperature_HS`, `nozzle_temperature_initial_layer_HS`, `nozzle_temperature_range_high`, `nozzle_temperature_BRASS`, `nozzle_temperature_initial_layer_BRASS` — all copied from the parent; `nozzle_temperature_range_low` likewise matches the parent. Plain PLA/PETG only — PLA-CF (e.g. ESun PLA-CF) keeps its own separate documented temperature exception.
 
 ### 0.6mm and 0.8mm
 
@@ -148,13 +150,16 @@ No changes from the multi-nozzle parent profile values. These nozzle sizes are c
 
 System parent values for cool plate are often wrong — explicit overrides required:
 
+*(Corrected 2026-12-01: previous 50/50 PETG and 35/40 PLA values were wrong, applied uniformly across KS1 and KX.)*
+
 | Material | `cool_plate_temp` | `cool_plate_temp_initial_layer` | Notes |
 |----------|-------------------|---------------------------------|-------|
-| PLA/PLA+ | 35 (inherit — do not override) | **40** (must override explicitly) | |
-| PETG | **50** (must override) | **50** (must override) | Never inherit system default (KX sys parent has 70 — wrong) |
+| PLA/PLA+ | **40** (explicit) | **45** (explicit) | Same on KS1 and KX |
+| PETG | **55** (explicit) | **60** (explicit) | Never inherit system default (KX sys parent has 70 — wrong) |
 | TPU | 30 | 30 | Light adhesion for flexible parts |
+| ABS/ASA | not set | not set | Keys omitted entirely — ABS/ASA print on the hot/textured plate |
 
-**PETG cool plate warning:** PETG bonds chemically to smooth PEI at 70°C+, damaging the plate surface. 50°C + glue stick is mandatory. Never rely on the inherited system value.
+**PETG cool plate warning:** PETG bonds chemically to smooth PEI at 70°C+, damaging the plate surface. 55/60°C + glue stick is mandatory. Never rely on the inherited system value.
 
 ### MVS Reference Table (0.4mm nozzle baselines)
 

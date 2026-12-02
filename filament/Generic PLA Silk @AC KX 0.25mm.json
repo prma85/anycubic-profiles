@@ -42,10 +42,10 @@
         "80"
     ],
     "cool_plate_temp": [
-        "35"
+        "40"
     ],
     "cool_plate_temp_initial_layer": [
-        "35"
+        "45"
     ],
     "default_filament_colour": [
         ""
@@ -281,25 +281,25 @@
     "is_custom_defined": "0",
     "name": "Generic PLA Silk @AC KX 0.25mm",
     "nozzle_temperature": [
-        "215"
+        "220"
     ],
     "nozzle_temperature_BRASS": [
-        "225"
+        "230"
     ],
     "nozzle_temperature_HS": [
-        "230"
+        "235"
     ],
     "nozzle_temperature_initial_layer": [
-        "215"
+        "220"
     ],
     "nozzle_temperature_initial_layer_BRASS": [
-        "225"
+        "230"
     ],
     "nozzle_temperature_initial_layer_HS": [
-        "230"
+        "235"
     ],
     "nozzle_temperature_range_high": [
-        "230"
+        "235"
     ],
     "nozzle_temperature_range_low": [
         "190"

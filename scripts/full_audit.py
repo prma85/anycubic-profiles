@@ -51,8 +51,8 @@ MVS_REF = {
 MVS_TOLERANCE = 2  # acceptable deviation from reference
 
 NOZZLE_SCALE = {'0.6mm': 1.25, '0.8mm': 1.50, '0.25mm': 0.50}
-PLA_TEMP_DELTA  = {'0.25mm': -5, '0.6mm': 5, '0.8mm': 10}
-PETG_TEMP_DELTA = {'0.6mm': 10, '0.8mm': 15}
+PLA_TEMP_DELTA  = {'0.25mm': 0, '0.6mm': 5, '0.8mm': 10}
+PETG_TEMP_DELTA = {'0.25mm': 0, '0.6mm': 10, '0.8mm': 15}
 TPU_HS_CAPS = {'0.6mm': 5, '0.8mm': 7}
 
 
@@ -207,17 +207,26 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
                 I(name, 'B-redundant', f'key `{k}` = {v!r} matches parent exactly (can remove)')
 
     # ── C. Cool plate temps ───────────────────────────────────────────────────
-    if size == '0.4' and '@Anycubic Kobra' in inh:  # root profiles only
+    # PETG: 55 body / 60 initial. Plain PLA (filament_type=="PLA"): 40 / 45.
+    # ABS/ASA print on the hot plate, not the cool plate — these keys should
+    # be absent entirely. PLA-CF and TPU have no established rule here yet.
+    if size is None:  # root profiles only (multi-nozzle, covers 0.4/0.6/0.8mm)
         cpt  = get(d, 'cool_plate_temp')
         cpti = get(d, 'cool_plate_temp_initial_layer')
-        if is_petg:
-            if cpt != '50':
-                E(name, 'C-coolplate', f'cool_plate_temp={cpt!r}, expected "50"')
-            if cpti != '50':
-                E(name, 'C-coolplate', f'cool_plate_temp_initial_layer={cpti!r}, expected "50"')
-        elif is_pla:
-            if cpti is not None and cpti != '40':
-                W(name, 'C-coolplate', f'cool_plate_temp_initial_layer={cpti!r}, expected "40" or not set')
+        ftype = get(d, 'filament_type') or ''
+        if ftype.startswith('PETG'):
+            if cpt != '55':
+                E(name, 'C-coolplate', f'cool_plate_temp={cpt!r}, expected "55"')
+            if cpti != '60':
+                E(name, 'C-coolplate', f'cool_plate_temp_initial_layer={cpti!r}, expected "60"')
+        elif ftype == 'PLA':
+            if cpt != '40':
+                W(name, 'C-coolplate', f'cool_plate_temp={cpt!r}, expected "40"')
+            if cpti != '45':
+                W(name, 'C-coolplate', f'cool_plate_temp_initial_layer={cpti!r}, expected "45"')
+        elif ftype in ('ABS', 'ASA'):
+            if cpt is not None or cpti is not None:
+                W(name, 'C-coolplate', 'ABS/ASA should not set cool_plate_temp or cool_plate_temp_initial_layer')
 
     # ── D. HS temperature rules ───────────────────────────────────────────────
     base_t  = resolve(name, 'nozzle_temperature')
@@ -246,15 +255,32 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
         pass  # nil values — skip
 
     # ── E. Nozzle variant rules ───────────────────────────────────────────────
-    if size in ('0.25', '0.6', '0.8') and inh in user_profiles:
-        _, pd = user_profiles[inh]
-        if '@Anycubic Kobra' not in pd.get('inherits',''):
-            pass  # only check direct 0.4mm children
-        else:
+    # Active profiles are flattened (inherits=""), so the nozzle-size parent
+    # can't be found via the inherits chain. Resolve it by name instead:
+    # strip the trailing size token to get the multi-nozzle sibling's name,
+    # looking it up among user profiles first and falling back to the
+    # manufacturer/system profile of the same name if no user root exists.
+    # This does not change the active profile's own inherits="" — it is a
+    # name-based lookup for audit purposes only.
+    if size in ('0.25', '0.6', '0.8'):
+        root_name = None
+        suffix = f' {size}mm'
+        if name.endswith(suffix):
+            root_name = name[:-len(suffix)]
+        pd = None
+        if root_name:
+            if root_name in user_profiles:
+                pd = user_profiles[root_name][1]
+            elif root_name in sys_profiles:
+                pd = sys_profiles[root_name]
+        if pd:
             size_key = size + 'mm'
-            # Temperature deltas
+            # Temperature deltas — only for plain PLA/PETG filament_type.
+            # Composite variants (PLA-CF, etc.) have no established nozzle-
+            # size delta and are left unchecked here.
+            ftype = get(d, 'filament_type') or ''
             is_tpu_var = 'tpu' in n
-            if not is_tpu_var:
+            if not is_tpu_var and ftype in ('PLA', 'PETG'):
                 delta_map = PETG_TEMP_DELTA if is_petg else PLA_TEMP_DELTA
                 delta = delta_map.get(size_key)
                 if delta is not None:
@@ -273,7 +299,7 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
             # MVS scaling
             cur_mvs = get(d, 'filament_max_volumetric_speed')
             if cur_mvs:
-                parent_mvs_eff = resolve(inh, 'filament_max_volumetric_speed')
+                parent_mvs_eff = get(pd, 'filament_max_volumetric_speed') or resolve(root_name, 'filament_max_volumetric_speed')
                 if parent_mvs_eff:
                     scale = NOZZLE_SCALE.get(size_key, 1.0)
                     if size_key == '0.25mm':

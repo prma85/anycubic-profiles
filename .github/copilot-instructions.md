@@ -84,7 +84,7 @@ KX source profile ──derive + flatten──> active KX user profile (`inherit
 
 - KX must **never** inherit from KS1 user profiles
 - Active profiles contain resolved values; `inherits=""` is mandatory so UI saves update the same file
-- 0.25mm profiles are flattened with the standard deltas (temp −5°C, MVS cap 3, retraction −0.2mm)
+- 0.25mm profiles are flattened with the standard deltas (temp 0°C/copy parent, MVS cap 3, retraction −0.2mm)
 - `version` is always retained in every file
 
 ---
@@ -97,13 +97,17 @@ KX source profile ──derive + flatten──> active KX user profile (`inherit
 
 ### Deltas applied only at 0.25mm (vs 0.4mm parent)
 
+**Corrected 2026-12-01:** verified against Anycubic's own system profiles — PLA/PETG get a 0°C temperature delta at 0.25mm (temps copied from the parent exactly). The "−5°C" value previously here was an unverified assumption.
+
 | Parameter | 0.25mm |
 |-----------|--------|
-| Nozzle Temp (all keys) | −5°C |
+| Nozzle Temp (all keys) | **0°C (copy parent exactly)** |
 | Max Volumetric Speed | cap 3 mm³/s |
 | Retraction Length | −0.2mm |
 | Flow Ratio | inherit (no change) |
 | Pressure Advance | inherit (no change) |
+
+Applies to plain PLA/PETG only. PLA-CF has its own documented temperature exception and is not covered by this rule.
 
 ### What does NOT change between 0.4/0.6/0.8mm
 
@@ -135,11 +139,15 @@ System parent defaults are often wrong — explicit overrides are required:
 
 | Material | `cool_plate_temp` | `cool_plate_temp_initial_layer` |
 |----------|-------------------|---------------------------------|
-| PLA/PLA+ | 35 (inherit — do not override) | **40** (must override explicitly) |
-| PETG | **50** (must override) | **50** (must override) |
+| PLA/PLA+ | **40** (explicit, both KS1 and KX) | **45** (explicit) |
+| PETG | **55** (explicit, both KS1 and KX) | **60** (explicit) |
 | TPU | 30 | 30 |
+| ABS/ASA | not set — omit both keys | not set — omit both keys |
 
-**PETG:** Bonds chemically to smooth PEI at 70°C+. Never inherit the system default (KX system parent has 70 — wrong). 50°C + glue stick is mandatory.
+**PETG:** Bonds chemically to smooth PEI at 70°C+. Never inherit the system default (KX system parent has 70 — wrong). 55/60°C + glue stick is mandatory.
+**ABS/ASA:** prints on the hot/textured plate — `cool_plate_temp`/`cool_plate_temp_initial_layer` must not be present at all.
+
+*(Corrected 2026-12-01: previous 50/50 PETG and 35/40 PLA values here were wrong.)*
 
 ---
 
