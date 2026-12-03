@@ -14,7 +14,7 @@ Current storage model:
 - Active profiles are fully materialized with `inherits=""`; this is required for stable UI alias display and save-in-place behavior.
 - Source profiles may use inheritance during derivation. Resolve them before storing the user preset.
 - Derive **brand PLA profiles** from `Improved PLA @AC KS1/KX`.
-- Derive **brand PLA+ profiles** from `Improved PLA+ @AC KS1/KX`.
+- Derive **brand PLA+ profiles** from the slicer-normalized `Improved PLA + @AC KS1/KX`.
 - Derive `EconoFil PLA` from `Improved PLA`.
 - Derive **PLA Translucent profiles** from `Improved PLA Translucent @AC KS1/KX`.
 - Derive **brand PETG Translucent profiles** (Prusament, ESun, Sovol, IEMAI) from `Improved PETG Translucent @AC KS1/KX`.
@@ -37,8 +37,8 @@ Active selectable profiles are fully materialized with `inherits=""`. This match
 Do not store duplicate selectable profiles under `filament/base/`.
 
 Examples:
-- Creality PLA+ @AC KS1
-- Creality PLA+ @AC KS1 0.25mm
+- Creality PLA + @AC KS1
+- Creality PLA + @AC KS1 0.25mm
 - Creality PLA @AC KX
 - Creality PLA @AC KX 0.25mm
 
@@ -89,8 +89,9 @@ No changes from the multi-nozzle parent profile values. These nozzle sizes are c
 
 | Material | Smooth plate (PEO) first layer | Smooth plate other layers | Textured PEI first layer | Textured PEI other layers |
 |---|---|---|---|---|
-| PLA / PLA+ standard | 60°C | 55°C | 65°C | 60°C |
-| PLA Matte / Silk / Galaxy | 60°C | 55°C | 65°C | 60°C |
+| PLA / PLA+ standard | 65°C | 60°C | 65°C | 60°C |
+| PLA Matte / Galaxy | 65°C | 60°C | 65°C | 60°C |
+| PLA Silk / Silk Dual | 65°C | 65°C | 65°C | 65°C |
 | PLA Metal / Glow (filled) | 65°C | 60°C | 65°C | 60°C |
 | PETG | 75–80°C | 70°C | 75–80°C | 70°C |
 | TPU | 30°C | 30°C | 30°C | 30°C |
@@ -99,17 +100,18 @@ JSON keys: `hot_plate_temp_initial_layer` / `hot_plate_temp` (smooth), `textured
 
 KS1 uses higher textured first-layer temp to lock filament into the texture ridges against the high-speed toolhead departing quickly. CoreXY edge-of-bed is ~10°C cooler than centre — the 5°C first-layer boost compensates.
 
-### KX (Bedslinger, i3 Cartesian, 450mm/s) — flat temperature
+### KX (Bedslinger, i3 Cartesian, 450mm/s)
 
-| Material | All plate types, all layers |
-|---|---|
-| PLA / PLA+ standard | 60°C |
-| PLA Matte / Silk / Galaxy | 60°C |
-| PLA Metal / Glow (filled) | first layer 65°C, others 60°C |
-| PETG | 70–75°C |
-| TPU | 35°C |
+| Material | Smooth plate, all layers | Textured PEI first layer | Textured PEI other layers |
+|---|---|---|---|
+| PLA / PLA+ standard | 65°C | 65°C | 60°C |
+| PLA Matte / Galaxy | 65°C | 65°C | 60°C |
+| PLA Silk / Silk Dual | 65°C | 65°C | 65°C |
+| PLA Metal / Glow (filled) | 60°C | 65°C | 60°C |
+| PETG | 70–75°C | 70–75°C | 70–75°C |
+| TPU | 35°C | 35°C | 35°C |
 
-KX uses flat 60°C because bedslinger thermal cycling during oscillation requires consistent bed heat. No first-layer/other-layer differentiation needed on smooth plate. Filled materials still get 65°C first layer to compensate particle heatsinks.
+Use the explicit PLA textured override on both printers: `textured_plate_temp=60` and `textured_plate_temp_initial_layer=65`. Smooth/hot plate behavior remains material- and printer-specific.
 
 ### EconoFil PLA (calibrated reference profile, 2026-07-01)
 
@@ -126,7 +128,7 @@ EconoFil is the calibrated reference for economic-tier PLA. Values below are the
 - `filament_flow_ratio`: 0.99, `pressure_advance`: 0.025, `filament_max_volumetric_speed`: 12
 - Retraction: length 1.2, speed 45, deretraction 30, z_hop_types "Slope Lift" (HS strings more; needs more aggressive retraction)
 
-**Bed temps** (both printers): textured 65/70, hot 60-65/65, cool 40/45
+**Bed temps** (both printers): smooth/hot and textured 60/65; Silk 65/65; cool 40/45.
 
 ### Improved PLA+ nozzle temperatures (KS1 calibrated, raised to KS1 high-speed spec)
 
@@ -143,10 +145,11 @@ Improved profiles act as the parent overlay for third-party filament of each mat
 
 | Family | Textured (body/init) | Smooth PEI (body/init) | Cool plate (body/init) |
 |---|---|---|---|
-| PLA / PLA+ / PLA Silk Dual / PLA Translucent | 65 / 70 | 65 / 65 | 40 / 45 |
+| PLA / PLA+ / PLA Translucent | 60 / 65 | 60 / 65 | 40 / 45 |
+| PLA Silk / PLA Silk Dual | 65 / 65 | 65 / 65 | 40 / 45 |
 | PETG / PETG HS / PETG Translucent | (inherit 75) | (inherit 75) | 55 / 60 |
 
-**PLA rationale**: textured init +5°C above body for reliable first-layer bond (validated against EconoFil calibration where 65°C init detached, 70°C held).
+**PLA rationale**: smooth/hot and textured initial layer is +5°C above the 60°C body on both printers. PLA Silk uses 65°C for all layers.
 **PETG rationale**: leave hot/textured inheriting from Anycubic parent (75°C — correct for PETG). Cool plate 55/60 explicit because system defaults are wrong for PETG.
 
 ### PLA-family retraction pattern (EconoFil-calibrated)

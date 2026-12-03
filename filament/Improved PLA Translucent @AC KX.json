@@ -238,7 +238,7 @@
         "0"
     ],
     "hot_plate_temp": [
-        "65"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
         "65"
@@ -325,10 +325,10 @@
         "40"
     ],
     "textured_plate_temp": [
-        "65"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "60"
+        "65"
     ],
     "version": "1.3.2503.03"
 }

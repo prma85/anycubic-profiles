@@ -150,12 +150,22 @@ System parent defaults are often wrong — explicit overrides are required:
 
 *(Corrected 2026-12-01: previous 50/50 PETG and 35/40 PLA values here were wrong.)*
 
+## Smooth/Hot and Textured Plate Temperature Rules
+
+For every active non-Silk profile with `filament_type="PLA"` on KS1 and KX:
+- `hot_plate_temp=60`
+- `hot_plate_temp_initial_layer=65`
+- `textured_plate_temp=60`
+- `textured_plate_temp_initial_layer=65`
+
+For Silk and Silk Dual PLA profiles, set both smooth/hot and textured body/initial values to 65°C. Apply these rules to 0.25mm variants too.
+
 ---
 
 ## KX Profile Derivation from KS1
 
 When creating a KX profile based on a KS1 profile:
-- **Apply** hardware-structural deltas: `additional_cooling_fan_speed=0`, `activate_air_filtration=0`, plate temp +5°C
+- **Apply** hardware-structural deltas: `additional_cooling_fan_speed=0`, `activate_air_filtration=0`; preserve the PLA textured override at 60/65°C
 - **Copy** calibration values: nozzle temps, MVS, retraction, fan speeds
 - **Do not copy** `flow_ratio` and `pressure_advance` — let these inherit from the KX system parent
 - **Do not copy** `adaptive_pressure_advance_model` — KX has its own PA characteristics
@@ -277,6 +287,7 @@ After any change:
 - [ ] `compatible_printers` covers intended scope
 - [ ] Shared `filament_id` is identical across KS1/KX/nozzle variants of the same product
 - [ ] `.info` `base_id` identifies the derivation source
+- [ ] PLA smooth/hot and textured plates are 60/65°C on KS1 and KX; Silk is 65/65°C
 - [ ] Hardened Steel temps correct
 - [ ] `nozzle_temperature_initial_layer_HS` ≤ `nozzle_temperature_range_high`
 - [ ] Layer height ≤ 0.75 × nozzle diameter

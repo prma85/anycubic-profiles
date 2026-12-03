@@ -234,10 +234,10 @@
         "8"
     ],
     "hot_plate_temp": [
-        "55"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
-        "60"
+        "65"
     ],
     "idle_temperature": [
         "0"
@@ -309,10 +309,10 @@
         "40"
     ],
     "textured_plate_temp": [
-        "55"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "55"
+        "65"
     ],
     "version": "1.3.2602.11"
 }

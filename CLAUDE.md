@@ -51,6 +51,7 @@ Machine  →  Filament  →  Process
 - Never modify files under `system/Anycubic/` (vendor defaults, not git-tracked)
 - Never exceed layer height > 0.75 × nozzle diameter
 - Hardened Steel temp: +5°C on HS keys for PLA, +10°C for PETG — never on range_low/range_high
+- Active non-Silk PLA profiles on KS1 and KX use 60/65°C for smooth/hot and textured body/initial values; Silk uses 65/65°C, including 0.25mm variants
 - Active custom filament profiles are fully materialized and use `inherits=""`; derive from the correct system/manufacturer source, then flatten the effective result
 - Product aliases are material-first: `{Vendor} {Material} {Variant}`, for example `Creality PLA Hyper Galaxy` and `Elegoo PETG Rapid`
 - Preserve established commercial product names where the official line places the material later, such as `Polymaker PolyLite PLA`

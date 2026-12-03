@@ -12,7 +12,7 @@
         "0"
     ],
     "adaptive_pressure_advance_model": [
-        "0.042,0.72,5000\n0.044,1.44,5000\n0.045,2.16,5000\n0.045,2.88,5000\n0.045,3.58,5000\n0.044,4.3,5000\n0.045,5.02,5000\n0.043,5.73,5000\n0.045,6.45,5000\n0.041,7.17,5000\n0.039,7.89,5000\n0.038,8.61,5000\n0.036,9.33,5000\n0.033,10.05,5000\n0.032,10.77,5000\n0.034,11.49,5000\n0.033,12.21,5000"
+        "0,0,0\n0,0,0"
     ],
     "adaptive_pressure_advance_overhangs": [
         "0"
@@ -24,17 +24,16 @@
         "0"
     ],
     "close_fan_the_first_x_layers": [
-        "4"
+        "3"
     ],
     "compatible_printers": [
-        "Anycubic Kobra S1 0.25 nozzle",
-        "Anycubic Kobra S1 0.25 nozzle - Improved"
+        "Anycubic Kobra S1 0.25 nozzle"
     ],
     "compatible_printers_condition": "",
     "compatible_prints": [],
     "compatible_prints_condition": "",
     "complete_print_exhaust_fan_speed": [
-        "100"
+        "80"
     ],
     "cool_plate_temp": [
         "40"
@@ -49,7 +48,7 @@
         "0"
     ],
     "during_print_exhaust_fan_speed": [
-        "100"
+        "60"
     ],
     "enable_overhang_bridge_fan": [
         "1"
@@ -64,7 +63,7 @@
         "0"
     ],
     "fan_cooling_layer_time": [
-        "80"
+        "100"
     ],
     "fan_cooling_layer_time_BRASS": [
         "80"
@@ -76,19 +75,22 @@
         "100"
     ],
     "fan_max_speed_BRASS": [
-        "100"
+        "90"
     ],
     "fan_max_speed_HS": [
         "100"
     ],
     "fan_min_speed": [
-        "60"
+        "80"
     ],
     "fan_min_speed_BRASS": [
         "60"
     ],
     "fan_min_speed_HS": [
         "60"
+    ],
+    "filament_adhesiveness_category": [
+        "100"
     ],
     "filament_cooling_final_speed": [
         "0"
@@ -106,7 +108,7 @@
         "1.24"
     ],
     "filament_deretraction_speed": [
-        "0"
+        "30"
     ],
     "filament_diameter": [
         "1.75"
@@ -115,9 +117,9 @@
         "; filament end gcode\n"
     ],
     "filament_flow_ratio": [
-        "0.98"
+        "0.96"
     ],
-    "filament_id": "GF73986E",
+    "filament_id": "GFE68C9B",
     "filament_is_support": [
         "0"
     ],
@@ -173,13 +175,13 @@
         "nil"
     ],
     "filament_retraction_length": [
-        "0.6"
+        "1"
     ],
     "filament_retraction_minimum_travel": [
         "1"
     ],
     "filament_retraction_speed": [
-        "40"
+        "45"
     ],
     "filament_settings_id": [
         "Improved PLA @AC KS1 0.25mm"
@@ -202,6 +204,7 @@
     "filament_start_gcode": [
         "; filament start gcode"
     ],
+    "filament_timestamp": "2026-12-03 02:45:05",
     "filament_toolchange_delay": [
         "0"
     ],
@@ -227,14 +230,14 @@
         "0.4"
     ],
     "filament_z_hop_types": [
-        "nil"
+        "Slope Lift"
     ],
     "from": "User",
     "full_fan_speed_layer": [
-        "8"
+        "0"
     ],
     "hot_plate_temp": [
-        "65"
+        "60"
     ],
     "hot_plate_temp_initial_layer": [
         "65"
@@ -243,16 +246,19 @@
         "0"
     ],
     "inherits": "",
+    "internal_bridge_fan_speed": [
+        "-1"
+    ],
     "is_custom_defined": "0",
     "name": "Improved PLA @AC KS1 0.25mm",
     "nozzle_temperature": [
-        "210"
+        "205"
     ],
     "nozzle_temperature_BRASS": [
-        "210"
+        "205"
     ],
     "nozzle_temperature_HS": [
-        "215"
+        "210"
     ],
     "nozzle_temperature_initial_layer": [
         "215"
@@ -266,13 +272,7 @@
     "nozzle_temperature_range_high": [
         "230"
     ],
-    "nozzle_temperature_range_high_HS": [
-        "240"
-    ],
     "nozzle_temperature_range_low": [
-        "190"
-    ],
-    "nozzle_temperature_range_low_HS": [
         "190"
     ],
     "overhang_fan_speed": [
@@ -281,8 +281,11 @@
     "overhang_fan_threshold": [
         "50%"
     ],
+    "pellet_flow_coefficient": [
+        "0.4157"
+    ],
     "pressure_advance": [
-        "0.035"
+        "0.036"
     ],
     "reduce_fan_stop_start_freq": [
         "1"
@@ -296,17 +299,20 @@
     "slow_down_layer_time": [
         "8"
     ],
-    "slow_down_layer_time_HS": [
-        "12"
-    ],
     "slow_down_min_speed": [
         "20"
+    ],
+    "supertack_plate_temp": [
+        "35"
+    ],
+    "supertack_plate_temp_initial_layer": [
+        "35"
     ],
     "support_material_interface_fan_speed": [
         "-1"
     ],
     "temperature_vitrification": [
-        "55"
+        "54"
     ],
     "textured_cool_plate_temp": [
         "40"
@@ -315,10 +321,10 @@
         "40"
     ],
     "textured_plate_temp": [
-        "55"
+        "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "55"
+        "65"
     ],
     "version": "1.3.2503.03"
 }

@@ -48,7 +48,7 @@ These differences drive why filament profiles must remain separate per printer f
 | `fan_max_speed` (PETG) | 90 | **80** | −10 delta, open printer |
 | `fan_min_speed` (PLA base) | 100 | **80** | −20 delta |
 | `hot_plate_temp` (PLA) | 55–75°C | **+5°C** | KX bed compensation |
-| `textured_plate_temp` (PLA) | 55–70°C | **+5°C** | KX bed compensation |
+| `textured_plate_temp` (PLA) | 60/65°C | **same 60/65°C** | Explicit active-profile override; body/initial |
 | `filament_flow_ratio` (PLA base) | 0.98 | **inherit (0.96)** | Do not copy from KS1 |
 | `pressure_advance` (PLA base) | ~0.035 | **inherit (0.036)** | Do not copy from KS1 |
 | `adaptive_pressure_advance_model` | KS1 calibration table | **do not copy** | KX has own PA characteristics |
@@ -161,6 +161,16 @@ System parent values for cool plate are often wrong — explicit overrides requi
 | ABS/ASA | not set | not set | Keys omitted entirely — ABS/ASA print on the hot/textured plate |
 
 **PETG cool plate warning:** PETG bonds chemically to smooth PEI at 70°C+, damaging the plate surface. 55/60°C + glue stick is mandatory. Never rely on the inherited system value.
+
+### Smooth/Hot and Textured Plate Temperature Rule
+
+For every active non-Silk PLA profile on both KS1 and KX:
+- `hot_plate_temp = 60`
+- `hot_plate_temp_initial_layer = 65`
+- `textured_plate_temp = 60`
+- `textured_plate_temp_initial_layer = 65`
+
+For PLA Silk and Silk Dual, set `hot_plate_temp`, `hot_plate_temp_initial_layer`, `textured_plate_temp`, and `textured_plate_temp_initial_layer` to 65. Apply these rules to 0.25mm profiles too. Cool-plate behavior remains separately calibrated.
 
 ### MVS Reference Table (0.4mm nozzle baselines)
 

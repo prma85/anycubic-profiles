@@ -121,7 +121,7 @@
     "filament_flow_ratio": [
         "1.0"
     ],
-    "filament_id": "GF68A2EF",
+    "filament_id": "GFDF385A",
     "filament_is_support": [
         "0"
     ],
@@ -241,7 +241,7 @@
         "60"
     ],
     "hot_plate_temp_initial_layer": [
-        "60"
+        "65"
     ],
     "idle_temperature": [
         "0"
@@ -328,7 +328,7 @@
         "60"
     ],
     "textured_plate_temp_initial_layer": [
-        "60"
+        "65"
     ],
     "version": "1.3.2602.11"
 }

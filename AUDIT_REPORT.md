@@ -1,15 +1,15 @@
 # Full Filament Audit Report
-Generated: 2026-12-01
+Generated: 2026-12-03
 
-Profiles checked: 193
+Profiles checked: 202
 
 ## ERROR (0)
 
 None.
 
-## WARN (185)
+## WARN (193)
 
-### A-format (183 issues)
+### A-format (177 issues)
 
 | Profile | Issue |
 |---------|-------|
@@ -34,27 +34,27 @@ None.
 | Creality PETG CR @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | Creality PETG CR @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | Creality PETG CR @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Creality PLA+ @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| Creality PLA+ @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| Creality PLA+ @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Creality PLA+ @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| Creality PLA+ @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| Creality PLA+ @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
-| Duramic PLA+ @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| Duramic PLA+ @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| Duramic PLA+ @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| Creality PLA + @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| Creality PLA + @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| Creality PLA + @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| Creality PLA + @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
+| Creality PLA + @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
+| Creality PLA + @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
+| Duramic PLA + @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| Duramic PLA + @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| Duramic PLA + @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
 | ESun PETG Translucent @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | ESun PETG Translucent @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | ESun PETG Translucent @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
 | Elegoo PETG Rapid @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | Elegoo PETG Rapid @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | Elegoo PETG Rapid @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Elegoo PLA+ Rapid @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| Elegoo PLA+ Rapid @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| Elegoo PLA+ Rapid @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Elegoo PLA+ Rapid @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| Elegoo PLA+ Rapid @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| Elegoo PLA+ Rapid @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
+| Elegoo PLA + Rapid @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| Elegoo PLA + Rapid @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| Elegoo PLA + Rapid @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| Elegoo PLA + Rapid @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
+| Elegoo PLA + Rapid @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
+| Elegoo PLA + Rapid @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 | Geetech PLA Silk @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | Geetech PLA Silk @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | Geetech PLA Silk @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
@@ -73,6 +73,12 @@ None.
 | IBoss PETG Glitter @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | IBoss PETG Glitter @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | IBoss PETG Glitter @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| IBoss PLA + Matte @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| IBoss PLA + Matte @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| IBoss PLA + Matte @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| IBoss PLA + Matte @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
+| IBoss PLA + Matte @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
+| IBoss PLA + Matte @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 | IBoss PLA Silk @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | IBoss PLA Silk @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | IBoss PLA Silk @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
@@ -85,12 +91,6 @@ None.
 | IBoss PLA Silk Dual @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
 | IBoss PLA Silk Dual @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
 | IBoss PLA Silk Dual @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
-| IBoss PLA+ Matte @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| IBoss PLA+ Matte @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| IBoss PLA+ Matte @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| IBoss PLA+ Matte @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| IBoss PLA+ Matte @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| IBoss PLA+ Matte @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 | IEMAI PETG Translucent @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | IEMAI PETG Translucent @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | IEMAI PETG Translucent @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
@@ -103,12 +103,6 @@ None.
 | Improved PETG Translucent @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | Improved PETG Translucent @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | Improved PETG Translucent @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Improved PLA+ @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| Improved PLA+ @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| Improved PLA+ @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| Improved PLA+ @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| Improved PLA+ @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| Improved PLA+ @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 | JustMaker PETG GF @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | JustMaker PETG GF @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | JustMaker PETG GF @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
@@ -190,19 +184,33 @@ None.
 | TecBears PETG Rapid @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
 | TecBears PETG Rapid @AC KS1 | banned key present: `filament_load_time` = ['42'] |
 | TecBears PETG Rapid @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| UJoyBio PLA+ @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
-| UJoyBio PLA+ @AC KS1 | banned key present: `filament_load_time` = ['42'] |
-| UJoyBio PLA+ @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
-| UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
-| UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
-| UJoyBio PLA+ @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
+| UJoyBio PLA + @AC KS1 | banned key present: `bed_type` = ['High Temp Plate'] |
+| UJoyBio PLA + @AC KS1 | banned key present: `filament_load_time` = ['42'] |
+| UJoyBio PLA + @AC KS1 | banned key present: `filament_unload_time` = ['0'] |
+| UJoyBio PLA + @AC KS1 0.25mm | banned key present: `bed_type` = ['High Temp Plate'] |
+| UJoyBio PLA + @AC KS1 0.25mm | banned key present: `filament_load_time` = ['42'] |
+| UJoyBio PLA + @AC KS1 0.25mm | banned key present: `filament_unload_time` = ['0'] |
 
-### C-coolplate (2 issues)
+### D-hs (16 issues)
 
 | Profile | Issue |
 |---------|-------|
-| Sunlu PLA + @AC KX | cool_plate_temp='45', expected "40" |
-| Sunlu PLA + @AC KX | cool_plate_temp_initial_layer='40', expected "45" |
+| KINGROON PETG @AC KS1 | BRASS=240 != base=250 (expected equal) |
+| KINGROON PETG @AC KS1 | initial_layer_BRASS=240 vs initial_layer=250 (delta=-10) |
+| KINGROON PETG @AC KS1 | nozzle_temperature_HS=250 vs base=250: delta=+0, expected +10 |
+| KINGROON PETG HS @AC KS1 | nozzle_temperature_HS=240 vs base=240: delta=+0, expected +10 |
+| KINGROON PETG-CF @AC KS1 | nozzle_temperature_HS=260 vs base=260: delta=+0, expected +10 |
+| KINGROON PLA + @AC KS1 | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| KINGROON PLA + @AC KS1 0.25mm | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| KINGROON PLA @AC KS1 | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| KINGROON PLA @AC KS1 0.25mm | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| KINGROON PLA HS @AC KS1 | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| KINGROON PLA HS @AC KS1 0.25mm | nozzle_temperature_HS=220 vs base=220: delta=+0, expected +5 |
+| KINGROON PLA Matte @AC KS1 | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
+| KINGROON PLA Matte @AC KS1 0.25mm | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
+| KINGROON PLA Silk @AC KS1 | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
+| KINGROON PLA Silk @AC KS1 0.25mm | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
+| KINGROON TPU @AC KS1 | nozzle_temperature_HS=230 vs base=230: delta=+0, expected +5 |
 
 ## INFO (0)
 

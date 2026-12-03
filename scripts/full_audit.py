@@ -175,6 +175,9 @@ for fpath, d in sorted(loaded_profiles):
     if fsi and fsi != name:
         E(name, 'A-identity',
           f'filament_settings_id {fsi!r} != name {name!r} for {fpath!r}')
+    if '/base/' in fpath and '@AC ' in name:
+        E(name, 'A-storage',
+          f'active custom preset is stored under filament/base: {fpath!r}')
 
 
 # ── Run checks ────────────────────────────────────────────────────────────────
@@ -204,6 +207,9 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
         E(name, 'A-system-shape', 'filament_id is missing')
     if not d.get('filament_type'):
         E(name, 'A-system-shape', 'filament_type is missing')
+    if 'PLA+' in name:
+        E(name, 'A-identity',
+          'slicer-normalized plus token must use "PLA +" in active identities')
 
     # ── B. Inheritance ────────────────────────────────────────────────────────
     if inh and inh not in user_profiles and inh not in sys_profiles:
@@ -239,6 +245,21 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
         elif ftype in ('ABS', 'ASA'):
             if cpt is not None or cpti is not None:
                 W(name, 'C-coolplate', 'ABS/ASA should not set cool_plate_temp or cool_plate_temp_initial_layer')
+
+    if get(d, 'filament_type') == 'PLA':
+        is_silk = 'silk' in n
+        expected_body = '65' if is_silk else '60'
+        expected_initial = '65'
+        for key in ('hot_plate_temp', 'textured_plate_temp'):
+            actual = get(d, key)
+            if actual != expected_body:
+                E(name, 'C-plate',
+                  f'{key}={actual!r}, expected {expected_body!r}')
+        for key in ('hot_plate_temp_initial_layer', 'textured_plate_temp_initial_layer'):
+            actual = get(d, key)
+            if actual != expected_initial:
+                E(name, 'C-plate',
+                  f'{key}={actual!r}, expected {expected_initial!r}')
 
     # ── D. HS temperature rules ───────────────────────────────────────────────
     base_t  = resolve(name, 'nozzle_temperature')
