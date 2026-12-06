@@ -4,15 +4,14 @@ Apply fixes from audit report:
 1. G-kx-hw ERROR: activate_air_filtration=1 on KX profiles -> set to 0
 2. G-kx-hw WARN: additional_cooling_fan_speed != 0 on KX profiles -> set to 0
 3. D-hs ERROR: initial_layer_HS > range_high (4 profiles) -> fix range_high
-4. E-nozzle-mvs: Improved KX nozzle variants have stale MVS -> recalculate
-5. B-redundant INFO: remove keys that exactly match parent
-6. C-coolplate: Creality Hyper PLA Galaxy cool_plate_temp_initial_layer=50 -> 40
+4. B-redundant INFO: remove keys that exactly match parent
+5. C-coolplate: Creality Hyper PLA Galaxy cool_plate_temp_initial_layer=50 -> 40
 
 NOT fixing:
 - D-hs BRASS != base on Improved PLA/PLA+ -> intentional (HS nozzle warmup design)
 - D-hs HS delta != expected on many brands -> pre-existing calibration, not new errors
 - F-mvs-ref -> KS1 calibrated values, reference table is a guide not a mandate
-- E-nozzle-mvs Overture TPU, Sunlu TPU -> intentional hand-caps
+- Cross-printer MVS synchronization -> tools/sync_sibling_mvs.py
 """
 import json, glob, os
 
@@ -120,27 +119,9 @@ for name, (fpath, d) in sorted(user_profiles.items()):
                 changed.append(f'nozzle_temperature_range_high: {rng_hi!r} -> {new_rh!r} (was < initial_layer_HS)')
         except (ValueError, TypeError): pass
 
-    # ── Fix 4: Improved KX nozzle variants MVS recalculation ─────────────────
-    # Only for Improved * @AC KX 0.6/0.8mm — other brands are intentional
-    if ('Improved ' in name and '@AC KX' in name and
-            size in ('0.6','0.8','0.25') and inh in user_profiles):
-        _, pd = user_profiles[inh]
-        if '@Anycubic Kobra' in pd.get('inherits',''):
-            # Only recalculate non-TPU profiles
-            if 'tpu' not in n:
-                cur_mvs = get(d, 'filament_max_volumetric_speed')
-                parent_mvs = resolve_mvs(inh, user_profiles, sys_profiles)
-                if cur_mvs and parent_mvs:
-                    scale = NOZZLE_SCALE.get(size_str, 1.0)
-                    if size_str == '0.25mm':
-                        expected = '3'
-                    else:
-                        expected = fmt_mvs(parent_mvs * scale)
-                    if str(fmt_mvs(float(cur_mvs))) != str(fmt_mvs(float(expected))):
-                        set_key(d, 'filament_max_volumetric_speed', expected)
-                        changed.append(f'MVS: {cur_mvs!r} -> {expected!r} (parent={parent_mvs} x {scale})')
+    # MVS synchronization is owned by tools/sync_sibling_mvs.py.
 
-    # ── Fix 5: Coolplate Creality Hyper PLA Galaxy ─────────────────────────────
+    # ── Fix 4: Coolplate Creality Hyper PLA Galaxy ─────────────────────────────
     if 'creality hyper pla galaxy' in n and size == '0.4':
         cpti = get(d, 'cool_plate_temp_initial_layer')
         if cpti and str(cpti) != '50':  # it's PETG parent so keep 50

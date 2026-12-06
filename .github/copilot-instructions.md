@@ -56,6 +56,7 @@ Do not mix responsibilities between layers.
 - KS1 and KX are separate — never merge into one file
 - File stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match with case-sensitive exactness
 - Keep `@AC KS1/KX` in the internal identity even when the slicer UI displays the product alias without the target suffix
+- Keep `filament_vendor` equal to the leading vendor/product-family token in `name` so a UI save does not prepend the wrong vendor and create a renamed profile (for example `Improved`, not `Generic`, for `Improved PLA +`)
 - Preserve the slicer-saved custom header shape: stable `filament_id`, `filament_type`, `filament_settings_id`, and `name`; omit `type`, JSON `setting_id`, and `instantiation` because the slicer removes them on save
 - Treat `+` as a variant token: when Anycubic Slicer Next saves a product as `PLA +` (with a space), preserve that exact slicer-generated identity in the filename, `name`, `filament_settings_id`, and `.info setting_id`
 - Active custom filament profiles must be fully materialized with `inherits=""` so the UI displays the alias before `@` and saves in place
@@ -85,7 +86,7 @@ KX source profile ──derive + flatten──> active KX user profile (`inherit
 
 - KX must **never** inherit from KS1 user profiles
 - Active profiles contain resolved values; `inherits=""` is mandatory so UI saves update the same file
-- 0.25mm profiles are flattened with the standard deltas (temp 0°C/copy parent, MVS cap 3, retraction −0.2mm)
+- 0.25mm profiles are flattened with copied temperature and material-specific calibrated MVS; retraction is −0.2mm
 - `version` is always retained in every file
 
 ---
@@ -103,7 +104,7 @@ KX source profile ──derive + flatten──> active KX user profile (`inherit
 | Parameter | 0.25mm |
 |-----------|--------|
 | Nozzle Temp (all keys) | **0°C (copy parent exactly)** |
-| Max Volumetric Speed | cap 3 mm³/s |
+| Max Volumetric Speed | use the calibrated/material-specific system value; KS1/KX siblings must match |
 | Retraction Length | −0.2mm |
 | Flow Ratio | inherit (no change) |
 | Pressure Advance | inherit (no change) |
@@ -281,6 +282,7 @@ Any numeric tuning proposal must pass all gates before values are changed:
 After any change:
 - [ ] JSON syntax valid
 - [ ] `name` = filename stem exactly
+- [ ] `filament_vendor` is the exact alias prefix of `name`
 - [ ] `filament_settings_id` / `print_settings_id` matches name
 - [ ] `.info` exists with matching `setting_id`
 - [ ] Active filament `inherits` is `""`; process/machine inheritance targets exist

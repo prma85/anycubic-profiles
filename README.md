@@ -71,7 +71,7 @@ PETG process variants intentionally diverge in bridge and support behavior. Pres
 
 ## Filament Strategy Summary
 
-Filaments are printer-scoped. One profile per material per printer covers 0.4mm, 0.6mm, and 0.8mm nozzles via compatible_printers. A separate standalone 0.25mm profile captures the only genuine nozzle-size dependency (−5°C temp, MVS cap 3 mm³/s, −0.2mm retraction).
+Filaments are printer-scoped. One profile per material per printer covers 0.4mm, 0.6mm, and 0.8mm nozzles via compatible_printers. A separate standalone 0.25mm profile uses the matching material-specific Anycubic/system MVS, copied temperature, and −0.2mm retraction.
 
 Current model (updated 2026-12-01):
 - KS1 and KX remain separate printer-specific calibrations, including flow ratio, pressure advance, cooling, and temperatures.

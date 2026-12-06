@@ -136,7 +136,7 @@ Research finding: nozzle diameter does not require changes to temperature, MVS, 
 | Parameter | 0.25mm |
 |-----------|--------|
 | Nozzle Temp (all keys) | **0°C (copy parent exactly)** |
-| Max Volumetric Speed | cap 3 mm³/s |
+| Max Volumetric Speed | material-specific calibrated/system value |
 | Retraction Length | −0.2mm |
 | Flow Ratio | inherit (no change) |
 | Pressure Advance | inherit (no change) |

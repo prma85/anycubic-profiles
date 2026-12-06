@@ -129,7 +129,7 @@
         "nil"
     ],
     "filament_max_volumetric_speed": [
-        "10"
+        "8"
     ],
     "filament_minimal_purge_on_wipe_tower": [
         "15"
@@ -216,7 +216,7 @@
         "0"
     ],
     "filament_vendor": [
-        "SUNLU"
+        "Sovol"
     ],
     "filament_wipe": [
         "nil"

@@ -129,7 +129,7 @@
         "nil"
     ],
     "filament_max_volumetric_speed": [
-        "19"
+        "18"
     ],
     "filament_minimal_purge_on_wipe_tower": [
         "15"
@@ -213,7 +213,7 @@
         "0"
     ],
     "filament_vendor": [
-        "Bambu Lab"
+        "Bambu"
     ],
     "filament_wipe": [
         "nil"

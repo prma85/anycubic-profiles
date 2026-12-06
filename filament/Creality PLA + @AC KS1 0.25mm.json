@@ -137,7 +137,7 @@
         "nil"
     ],
     "filament_max_volumetric_speed": [
-        "3"
+        "15"
     ],
     "filament_minimal_purge_on_wipe_tower": [
         "15"

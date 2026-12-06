@@ -6,7 +6,7 @@ Checks (by section):
   B. Inheritance — target exists, no redundant keys matching parent
   C. Cool plate temperatures — PLA=40 initial, PETG=50/50
   D. Hardened Steel temps — BRASS=base, HS=base+delta, initial_HS <= range_high
-  E. Nozzle variants — temp deltas correct, MVS scaling correct, 0.25mm capped at 3
+  E. Nozzle variants — temperature deltas and calibrated 0.25mm MVS consistency
   F. MVS reference table — 0.4mm root profiles within acceptable range of reference
   G. KX hardware rules — air_filtration=0, aux_fan=0 on KX
   H. Cross-printer contamination — no KX in KS1 compat, no KS1 in KX compat
@@ -175,6 +175,10 @@ for fpath, d in sorted(loaded_profiles):
     if fsi and fsi != name:
         E(name, 'A-identity',
           f'filament_settings_id {fsi!r} != name {name!r} for {fpath!r}')
+    vendor = get(d, 'filament_vendor')
+    if vendor and not name.startswith(f'{vendor} '):
+        E(name, 'A-vendor',
+          f'filament_vendor {vendor!r} is not the alias prefix for name {name!r}')
     if '/base/' in fpath and '@AC ' in name:
         E(name, 'A-storage',
           f'active custom preset is stored under filament/base: {fpath!r}')
@@ -329,32 +333,15 @@ for name, (fpath, d) in sorted(audited_profiles.items()):
                                   f'{tk}: got {cv}, expected {expected} (parent={pv}, delta={delta:+d})')
                         except (ValueError, TypeError): pass
 
-            # MVS scaling
-            cur_mvs = get(d, 'filament_max_volumetric_speed')
-            if cur_mvs:
-                parent_mvs_eff = get(pd, 'filament_max_volumetric_speed') or resolve(root_name, 'filament_max_volumetric_speed')
-                if parent_mvs_eff:
-                    scale = NOZZLE_SCALE.get(size_key, 1.0)
-                    if size_key == '0.25mm':
-                        expected_mvs = 3
-                    else:
-                        expected_mvs = fmt_mvs(float(parent_mvs_eff) * scale)
-
-                    is_tpu_hs = any(x in n for x in ['tpu hs','tpu high speed','overture high speed tpu'])
-                    if is_tpu_hs and size_key in TPU_HS_CAPS:
-                        expected_mvs = TPU_HS_CAPS[size_key]
-
-                    cur_f = float(cur_mvs)
-                    exp_f = float(expected_mvs)
-                    if abs(cur_f - exp_f) > 0.2:
-                        W(name, 'E-nozzle-mvs',
-                          f'MVS={cur_mvs}, expected {expected_mvs} (parent={parent_mvs_eff} × {scale})')
-
-    # 0.25mm cap at 3
-    if size == '0.25':
-        mvs = get(d, 'filament_max_volumetric_speed')
-        if mvs and float(mvs) > 3:
-            E(name, 'E-025-cap', f'0.25mm MVS={mvs} exceeds cap of 3')
+    sibling_name = name.replace('@AC KS1', '@AC KX') if is_ks1 else (
+        name.replace('@AC KX', '@AC KS1') if is_kx else None
+    )
+    if sibling_name in user_profiles:
+        sibling_mvs = get(user_profiles[sibling_name][1], 'filament_max_volumetric_speed')
+        current_mvs = get(d, 'filament_max_volumetric_speed')
+        if sibling_mvs and current_mvs and float(sibling_mvs) != float(current_mvs):
+            E(name, 'H-mvs-sibling',
+              f'MVS={current_mvs} differs from sibling {sibling_name}={sibling_mvs}')
 
     # ── F. MVS reference table (0.4mm root profiles) ─────────────────────────
     if size == '0.4' and '@Anycubic Kobra' in inh:

@@ -56,6 +56,7 @@ Machine  →  Filament  →  Process
 - Product aliases are material-first: `{Vendor} {Material} {Variant}`, for example `Creality PLA Hyper Galaxy` and `Elegoo PETG Rapid`
 - Preserve established commercial product names where the official line places the material later, such as `Polymaker PolyLite PLA`
 - Internal file stem, `name`, and `filament_settings_id` match exactly and retain the `@AC KS1/KX` target suffix; the UI displays the alias before `@`
+- `filament_vendor` must match the leading vendor/product-family token in `name`; do not leave Improved/brand profiles marked as Generic
 - Treat `+` as a variant token and preserve the slicer's exact saved spacing, for example `Sunlu PLA +`; never force a slicer-generated `PLA +` identity back to `PLA+`
 - Keep a stable `filament_id` shared by KS1/KX/nozzle variants of the same product; different products must have different IDs
 - Custom JSON follows the slicer-saved format: keep `filament_id`, `filament_type`, `filament_settings_id`, and `version`; omit JSON `type`, `setting_id`, and `instantiation`

@@ -31,6 +31,7 @@ Keep the material token once. Example: `TecBears PETG Rapid`, not `TecBears PETG
 Place the base material before variant descriptors: `Creality PLA Hyper Galaxy`, `Elegoo PETG Rapid`, `Prusament PETG Galaxy`. Preserve established commercial product lines such as `Polymaker PolyLite PLA` when that is the actual product name.
 Treat `+` as a variant token. If the slicer saves an alias as `PLA +`, preserve the space consistently in the filename, JSON identity, and `.info setting_id`; do not rewrite it back to `PLA+`.
 Brand/material names and identities are case-sensitive; the filename stem, `name`, `filament_settings_id`, and `.info` `setting_id` must match exactly.
+`filament_vendor` must be the exact leading vendor/product-family token in `name`. A mismatch causes the slicer to prepend the vendor on save and create a renamed file; for example, Improved profiles must use `filament_vendor="Improved"`, not `"Generic"`.
 Keep `@AC KS1/KX` in the internal identity. The slicer may display only the product alias before `@`, as it does for system profiles.
 Selectable custom filament files follow the slicer-saved format: shared product `filament_id`, `filament_type`, `filament_settings_id`, and `name`. Omit JSON `type`, `setting_id`, and `instantiation`; the slicer stores `setting_id` in the paired `.info` and removes those transient JSON fields on save.
 Active selectable profiles are fully materialized with `inherits=""`. This matches the slicer's save behavior and makes the UI display the product alias without the internal printer target suffix.
@@ -72,7 +73,7 @@ Research finding: nozzle diameter does not require changes to temperature, MVS, 
 | Parameter | 0.25mm |
 |-----------|--------|
 | Nozzle Temp (all keys) | **0°C (unchanged — matches multi-nozzle parent exactly)** |
-| Max Volumetric Speed | cap 3 mm³/s |
+| Max Volumetric Speed | material-specific calibrated value |
 | Retraction Length | −0.2mm |
 | Flow Ratio | inherit (no change) |
 | Pressure Advance | inherit (no change) |
@@ -285,7 +286,7 @@ Cooling fan freezes the extruded bead before it can fully flatten and fuse with 
 KX runs ~8°C cooler than KS1 to prevent heat-creep in the multi-channel ACE toolhead at slow print speeds.
 
 ### Nozzle size and translucent variants
-Translucent profiles use the same temperature and MVS values for 0.4mm, 0.6mm, and 0.8mm nozzles. The standalone 0.25mm profile applies the standard deltas (0°C/copy parent, MVS cap 3 mm³/s, −0.2mm retraction).
+Translucent profiles use the same temperature and MVS values for 0.4mm, 0.6mm, and 0.8mm nozzles. The standalone 0.25mm profile copies the material-specific system MVS and synchronizes it across KS1/KX; temperature is copied and retraction is −0.2mm.
 
 ### Brand profiles
 All brand PETG translucent profiles (Prusament, ESun, Sovol, IEMAI) are derived from `Improved PETG Translucent @AC KS1/KX 0.4mm` and flattened. Brands with their own calibrated temps (Sovol 235°C, IEMAI 250°C) retain those values in the standalone profile.
@@ -294,7 +295,7 @@ All brand PETG translucent profiles (Prusament, ESun, Sovol, IEMAI) are derived 
 
 MVS is flat across 0.4mm, 0.6mm, and 0.8mm nozzles — no multipliers apply. Dwell time in the melt zone is determined by MVS / filament_cross_section, which is independent of nozzle orifice size at constant MVS.
 
-The only adjustment is for 0.25mm: MVS is capped at 3 mm³/s regardless of the parent profile value (fine nozzle throughput constraint, not a thermal limit).
+For 0.25mm, use the material-specific MVS from the matching Anycubic/system profile. Do not apply a universal 3 mm³/s cap. KS1 and KX siblings for the same product/nozzle must have the same MVS, with KX as source of truth except KINGROON.
 
 ## Profile Format Rules (slicer-compatible simplified format)
 
@@ -311,7 +312,7 @@ As of 2026-12-01 active profiles use the format actually produced by Anycubic Sl
 
 1. Select the correct source-of-truth profile and resolve its effective values.
 2. Apply KS1/KX hardware deltas and preserve calibrated flow, PA, cooling, and temperature behavior.
-3. For 0.25mm, keep nozzle temperature equal to the parent (0°C delta for PLA/PETG), cap MVS at 3 mm³/s, and apply −0.2mm retraction, in a standalone flattened profile.
+3. For 0.25mm, keep nozzle temperature equal to the parent (0°C delta for PLA/PETG), use the material-specific system MVS, synchronize it across KS1/KX, and apply −0.2mm retraction in a standalone flattened profile.
 4. Keep `inherits=""` in every active custom filament profile.
 5. Validate JSON, identities, product IDs, `.info setting_id/base_id`, and compatibility.
 6. Restart the slicer and inspect the log for `user/651589` load errors.
