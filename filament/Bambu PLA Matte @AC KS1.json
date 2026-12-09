@@ -122,7 +122,7 @@
         "; filament end gcode "
     ],
     "filament_flow_ratio": [
-        "0.96"
+        "0.94"
     ],
     "filament_id": "GF2FDC0B",
     "filament_is_support": [
@@ -141,7 +141,7 @@
         "nil"
     ],
     "filament_max_volumetric_speed": [
-        "18"
+        "15"
     ],
     "filament_minimal_purge_on_wipe_tower": [
         "15"
@@ -265,7 +265,7 @@
         "220"
     ],
     "nozzle_temperature_HS": [
-        "225"
+        "230"
     ],
     "nozzle_temperature_initial_layer": [
         "220"
@@ -289,7 +289,7 @@
         "50%"
     ],
     "pressure_advance": [
-        "0.040"
+        "0.066"
     ],
     "reduce_fan_stop_start_freq": [
         "1"
